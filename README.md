@@ -13,6 +13,8 @@ The command starts a server on `127.0.0.1`, prints a one-time `?t=<token>` URL a
 
 ## Run it locally
 
+Requires Node.js 24 or newer.
+
 ```bash
 npm install
 npm run build

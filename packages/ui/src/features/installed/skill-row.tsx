@@ -1,5 +1,5 @@
 import type { Skill } from '@skills-manager/shared';
-import { ArrowUpCircle, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 
 import { Badge } from '#src/components/ui/badge.tsx';
 import { Button } from '#src/components/ui/button.tsx';
@@ -123,7 +123,7 @@ export function SkillRow({
             disabled={busy}
             onClick={() => onUpdate(skill)}
           >
-            <ArrowUpCircle className="size-3.5" /> Update
+            Update
           </Button>
         ) : null}
         <IconButton

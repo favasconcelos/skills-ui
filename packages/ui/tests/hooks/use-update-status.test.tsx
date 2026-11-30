@@ -1,11 +1,15 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vite-plus/test';
 
 import { useUpdateStatus } from '#src/hooks/use-update-status.ts';
+import { createTestQueryClient } from '#tests/helpers/create-test-query-client.ts';
+import { pinClock } from '#tests/helpers/pin-clock.ts';
 
 import type { Job } from '@skills-manager/shared';
 import type { ReactNode } from 'react';
+
+pinClock();
 
 afterEach(() => {
   cleanup();
@@ -33,7 +37,7 @@ function renderWithJobs(jobs: Job[]) {
     'fetch',
     vi.fn(async () => new Response(JSON.stringify({ jobs }), { status: 200 })),
   );
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = createTestQueryClient();
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );

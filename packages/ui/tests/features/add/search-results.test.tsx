@@ -2,8 +2,11 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, expect, test, vi } from 'vite-plus/test';
 
 import { SearchResults } from '#src/features/add/search-results.tsx';
+import { pinClock } from '#tests/helpers/pin-clock.ts';
 
 import type { SearchResult } from '@skills-manager/shared';
+
+pinClock();
 
 afterEach(cleanup);
 

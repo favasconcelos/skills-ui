@@ -1,0 +1,42 @@
+import type { ReactNode } from 'react';
+
+import { ErrorMessage } from '#src/components/ui/error-message.tsx';
+import { Spinner } from '#src/components/ui/spinner.tsx';
+
+export interface PageShellProps {
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+  loading?: boolean;
+  error?: unknown;
+  children: ReactNode;
+}
+
+export function PageShell({
+  title,
+  description,
+  actions,
+  loading = false,
+  error,
+  children,
+}: PageShellProps) {
+  return (
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+          {description ? <p className="mt-1 text-muted">{description}</p> : null}
+        </div>
+        {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+      </div>
+      {error ? <ErrorMessage error={error} /> : null}
+      {loading ? (
+        <div className="flex items-center gap-2 py-12 text-muted">
+          <Spinner /> Loading…
+        </div>
+      ) : (
+        children
+      )}
+    </section>
+  );
+}

@@ -1,4 +1,5 @@
 import type { Scope, Skill } from '@skills-manager/shared';
+import { RefreshCw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import { PageShell } from '#src/components/layout/page-shell.tsx';
@@ -79,10 +80,10 @@ export function InstalledPage({ scope }: { scope: Scope }) {
         checking
           ? 'Checking for updates…'
           : updateStatus.checkedAt
-            ? `${
-                outdatedCount === 0 ? 'All up to date' : `${outdatedCount} with updates`
+            ? `${total} skills · ${
+                outdatedCount === 0 ? 'all up to date' : `${outdatedCount} with updates`
               } · checked ${formatRelative(updateStatus.checkedAt)}`
-            : undefined
+            : `${total} skills · not checked for updates yet`
       }
       loading={skills.isLoading}
       error={skills.error ?? check.error ?? update.error}
@@ -94,7 +95,7 @@ export function InstalledPage({ scope }: { scope: Scope }) {
             loading={check.isPending || checking}
             onClick={() => check.mutate({ scope })}
           >
-            Check for updates
+            <RefreshCw className="size-3.5" /> Check for updates
           </Button>
           <Button
             size="sm"
@@ -114,7 +115,9 @@ export function InstalledPage({ scope }: { scope: Scope }) {
         <EmptyState
           title={total === 0 ? 'No skills installed' : 'No skills match the filters'}
           description={
-            total === 0 ? `Use "Add skills" to install some in the ${scope} scope.` : undefined
+            total === 0
+              ? `Nothing is installed in the ${scope} scope yet. Use "Add skills" to install some.`
+              : undefined
           }
         />
       ) : (

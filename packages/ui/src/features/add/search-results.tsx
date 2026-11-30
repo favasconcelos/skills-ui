@@ -1,4 +1,5 @@
 import type { SearchResult } from '@skills-manager/shared';
+import { Download } from 'lucide-react';
 import { useMemo } from 'react';
 
 import { Button } from '#src/components/ui/button.tsx';
@@ -75,7 +76,11 @@ export function SearchResults({
             <p className={`${SOURCE_COLUMN} truncate font-mono text-xs text-muted`}>
               {result.source}
             </p>
-            <span className={`${INSTALLS_COLUMN} text-[13px] text-muted`}>
+            <span
+              className={`${INSTALLS_COLUMN} items-center gap-1 text-[13px] text-muted`}
+              title="Installs"
+            >
+              <Download aria-hidden className="size-3.5" />
               {formatCount(result.installs)}
             </span>
             <div className={`${ACTION_COLUMN} flex justify-end`}>

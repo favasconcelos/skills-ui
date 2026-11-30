@@ -44,9 +44,11 @@ export function fakeRunner(lines: string[], exitCode = 0): SkillsRunner {
   };
 }
 
+type TestRequestInit = RequestInit & { token?: boolean };
+
 export interface TestApp {
   core: Core;
-  request: (path: string, init?: RequestInit & { token?: boolean }) => Promise<Response>;
+  request: (path: string, init?: TestRequestInit) => Promise<Response>;
 }
 
 export function createTestApp(
@@ -73,7 +75,7 @@ export function createTestApp(
 
   return {
     core,
-    request: async (path, { token = true, headers, ...init } = {}) => {
+    request: async (path: string, { token = true, headers, ...init }: TestRequestInit = {}) => {
       const merged = new Headers({ host: '127.0.0.1:4000' });
       if (token) merged.set(TOKEN_HEADER, TOKEN);
       new Headers(headers).forEach((value, key) => merged.set(key, value));

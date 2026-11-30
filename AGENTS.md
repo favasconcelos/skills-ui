@@ -34,7 +34,7 @@ npm workspaces under `packages/`. Dependencies point one way: `cli â†’ server â†
 - `ui`: React, Tailwind v4, TanStack Query.
 - `cli`: `skills-manager` binary (citty); bundles `shared`, `core` and `server`.
 
-Each package has `src/` and `tests/` (tests mirror source paths, `*.test.ts(x)`). Packages import their own files via the `#src/*` subpath import, not relative paths up the tree.
+Each package has `src/` and `tests/` (tests mirror source paths, `*.test.ts(x)`). Packages import their own files via the `#src/*` subpath import, not relative paths up the tree. UI tests import their helpers (`tests/helpers`) via `#tests/*`.
 
 ## Conventions
 

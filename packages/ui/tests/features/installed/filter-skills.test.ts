@@ -1,7 +1,8 @@
-import type { Skill } from '@skills-manager/shared';
 import { expect, test } from 'vite-plus/test';
 
 import { filterSkills } from '#src/features/installed/filter-skills.ts';
+
+import type { Skill } from '@skills-manager/shared';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 
 function skill(overrides: Partial<Skill>): Skill {

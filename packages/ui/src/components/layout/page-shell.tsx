@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-
 import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { Spinner } from '#src/components/ui/spinner.tsx';
+
+import type { ReactElement, ReactNode } from 'react';
 
 export interface PageShellProps {
   title: string;
@@ -12,6 +12,10 @@ export interface PageShellProps {
   children: ReactNode;
 }
 
+/**
+ * Shared page frame that owns the title, actions, loading and error states.
+ * @param props - Title, optional description and actions, loading flag and error.
+ */
 export function PageShell({
   title,
   description,
@@ -19,7 +23,7 @@ export function PageShell({
   loading = false,
   error,
   children,
-}: PageShellProps) {
+}: PageShellProps): ReactElement {
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">

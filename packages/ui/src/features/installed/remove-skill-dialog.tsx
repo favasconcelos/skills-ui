@@ -1,9 +1,10 @@
-import type { Scope, Skill } from '@skills-manager/shared';
-
 import { Button } from '#src/components/ui/button.tsx';
 import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { Modal } from '#src/components/ui/modal.tsx';
 import { useRemoveSkills } from '#src/hooks/use-remove-skills.ts';
+
+import type { Scope, Skill } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 
 export interface RemoveSkillDialogProps {
   skill: Skill | null;
@@ -11,7 +12,11 @@ export interface RemoveSkillDialogProps {
   onClose: () => void;
 }
 
-export function RemoveSkillDialog({ skill, scope, onClose }: RemoveSkillDialogProps) {
+/**
+ * Confirmation dialog that removes a skill.
+ * @param props - Skill to remove, scope and close handler.
+ */
+export function RemoveSkillDialog({ skill, scope, onClose }: RemoveSkillDialogProps): ReactElement {
   const remove = useRemoveSkills();
 
   function close(): void {

@@ -1,7 +1,7 @@
+import { AppError } from '#src/errors.ts';
+
 import type { Context } from 'hono';
 import type { ZodType } from 'zod';
-
-import { AppError } from '#src/errors.ts';
 
 function describe(issues: readonly { path: PropertyKey[]; message: string }[]): string {
   return issues.map((issue) => `${issue.path.join('.') || 'body'}: ${issue.message}`).join('; ');

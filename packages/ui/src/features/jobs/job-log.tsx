@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 import { Badge } from '#src/components/ui/badge.tsx';
+
+import type { ReactElement } from 'react';
 import type { JobStream } from '#src/hooks/use-job-stream.ts';
 
 const TONE = {
@@ -10,7 +12,11 @@ const TONE = {
   failed: 'danger',
 } as const;
 
-export function JobLog({ stream }: { stream: JobStream }) {
+/**
+ * Live log output of a job.
+ * @param props - Stream returned by `useJobStream`.
+ */
+export function JobLog({ stream }: { stream: JobStream }): ReactElement {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

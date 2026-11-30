@@ -1,8 +1,12 @@
-import type { AgentListResponse, AppConfig } from '@skills-manager/shared';
 import { Hono } from 'hono';
 
+import type { AgentListResponse, AppConfig } from '@skills-manager/shared';
 import type { RouteDeps } from '#src/deps.ts';
 
+/**
+ * Routes for the server configuration and the agent list.
+ * @param deps - Core services, allowed scopes and the auto-check setting.
+ */
 export function configRoutes({ core, scopes, autoCheck }: RouteDeps): Hono {
   const app = new Hono();
 

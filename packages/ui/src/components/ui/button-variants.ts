@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority';
-import type { VariantProps } from 'class-variance-authority';
 
 import { controlSize, focusStyles } from '#src/components/ui/control-styles.ts';
 import { cn } from '#src/lib/cn.ts';
+
+import type { VariantProps } from 'class-variance-authority';
 
 const variants = cva(
   'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-control border font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',

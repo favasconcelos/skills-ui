@@ -1,8 +1,10 @@
-import type { Scope } from '@skills-manager/shared';
 import { Layers } from 'lucide-react';
 
 import { SegmentedControl } from '#src/components/ui/segmented-control.tsx';
 import { cn } from '#src/lib/cn.ts';
+
+import type { Scope } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 
 export type View = 'installed' | 'add';
 
@@ -22,6 +24,10 @@ export interface AppHeaderProps {
   skillsVersion: string | undefined;
 }
 
+/**
+ * Top bar with the view switcher, scope switcher and skills version.
+ * @param props - Current view, scope and their change handlers.
+ */
 export function AppHeader({
   view,
   onViewChange,
@@ -29,7 +35,7 @@ export function AppHeader({
   scope,
   onScopeChange,
   skillsVersion,
-}: AppHeaderProps) {
+}: AppHeaderProps): ReactElement {
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-6">

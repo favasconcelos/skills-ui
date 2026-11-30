@@ -1,5 +1,3 @@
-import type { Core } from '@skills-manager/core';
-import type { Scope } from '@skills-manager/shared';
 import { Hono } from 'hono';
 
 import { mapError } from '#src/errors.ts';
@@ -10,6 +8,9 @@ import { skillsRoutes } from '#src/routes/skills-routes.ts';
 import { sourcesRoutes } from '#src/routes/sources-routes.ts';
 import { hostGuard, requireToken, tokenBootstrap } from '#src/security.ts';
 import { createStaticHandler } from '#src/static-files.ts';
+
+import type { Core } from '@skills-manager/core';
+import type { Scope } from '@skills-manager/shared';
 
 export interface AppOptions {
   core: Core;

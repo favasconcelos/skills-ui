@@ -1,11 +1,16 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import type { RouteDeps } from '#src/deps.ts';
 import { parseQuery } from '#src/parse.ts';
+
+import type { RouteDeps } from '#src/deps.ts';
 
 const searchQuerySchema = z.object({ q: z.string().trim().min(2).max(100) });
 
+/**
+ * Route that searches the skills registry.
+ * @param deps - Core services.
+ */
 export function searchRoutes({ core }: RouteDeps): Hono {
   const app = new Hono();
 

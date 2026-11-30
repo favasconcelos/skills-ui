@@ -1,12 +1,13 @@
 import { checkRequestSchema, updateRequestSchema } from '@skills-manager/shared';
-import type { JobEvent, JobListResponse, JobResponse } from '@skills-manager/shared';
 import { Hono } from 'hono';
 import { streamSSE } from 'hono/streaming';
 
-import type { RouteDeps } from '#src/deps.ts';
 import { AppError } from '#src/errors.ts';
 import { parseBody } from '#src/parse.ts';
 import { assertScopeEnabled } from '#src/scope-guard.ts';
+
+import type { JobEvent, JobListResponse, JobResponse } from '@skills-manager/shared';
+import type { RouteDeps } from '#src/deps.ts';
 
 function isFinished(event: JobEvent): boolean {
   return (
@@ -14,6 +15,10 @@ function isFinished(event: JobEvent): boolean {
   );
 }
 
+/**
+ * Routes that start update and check jobs and read or stream job state.
+ * @param deps - Core services and allowed scopes.
+ */
 export function jobsRoutes({ core, scopes }: RouteDeps): Hono {
   const app = new Hono();
 

@@ -1,11 +1,16 @@
-import type { Job } from '@skills-manager/shared';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { afterEach, expect, test, vi } from 'vite-plus/test';
 
 import { ActiveJobContext } from '#src/contexts/active-job-context.ts';
 import { useAutoCheck } from '#src/hooks/use-auto-check.ts';
+import { createTestQueryClient } from '#tests/helpers/create-test-query-client.ts';
+import { PINNED_NOW, pinClock } from '#tests/helpers/pin-clock.ts';
+
+import type { Job } from '@skills-manager/shared';
+import type { ReactNode } from 'react';
+
+pinClock();
 
 afterEach(() => {
   cleanup();
@@ -27,7 +32,7 @@ const recentCheck: Job = {
   scope: 'global',
   targets: [],
   status: 'succeeded',
-  createdAt: new Date().toISOString(),
+  createdAt: PINNED_NOW,
   finishedAt: null,
   error: null,
   checkResult: null,
@@ -57,7 +62,7 @@ function setup({
   });
   vi.stubGlobal('fetch', fetchMock);
 
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = createTestQueryClient();
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>
       <ActiveJobContext.Provider value={{ activeJobId: null, openJob }}>

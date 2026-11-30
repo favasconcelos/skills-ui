@@ -1,7 +1,8 @@
-import type { Skill } from '@skills-manager/shared';
 import { expect, test } from 'vite-plus/test';
 
 import { getUpdateState } from '#src/features/installed/skill-update-state.ts';
+
+import type { Skill } from '@skills-manager/shared';
 import type { UpdateStatus } from '#src/hooks/use-update-status.ts';
 
 const CHECKED_AT = '2026-11-30T10:00:00.000Z';

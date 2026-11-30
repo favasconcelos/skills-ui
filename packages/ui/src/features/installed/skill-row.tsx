@@ -1,4 +1,3 @@
-import type { Skill } from '@skills-manager/shared';
 import { Trash2 } from 'lucide-react';
 
 import { Badge } from '#src/components/ui/badge.tsx';
@@ -6,10 +5,13 @@ import { Button } from '#src/components/ui/button.tsx';
 import { zebraStyles } from '#src/components/ui/control-styles.ts';
 import { IconButton } from '#src/components/ui/icon-button.tsx';
 import { Spinner } from '#src/components/ui/spinner.tsx';
-import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 import { COLUMNS } from '#src/features/installed/skills-columns.ts';
 import { cn } from '#src/lib/cn.ts';
 import { formatRelative, sourceHref } from '#src/lib/format.ts';
+
+import type { Skill } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
+import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 
 const ROW_TONE: Record<UpdateState, string> = {
   outdated: 'bg-warning/10 shadow-[inset_2px_0_0_var(--warning)] hover:bg-warning/15',
@@ -53,6 +55,10 @@ export interface SkillRowProps {
   onRemove: (skill: Skill) => void;
 }
 
+/**
+ * One row of the installed skills table.
+ * @param props - Skill, update state, busy flag and action handlers.
+ */
 export function SkillRow({
   skill,
   state,
@@ -61,7 +67,7 @@ export function SkillRow({
   onOpen,
   onUpdate,
   onRemove,
-}: SkillRowProps) {
+}: SkillRowProps): ReactElement {
   const href = sourceHref(skill.source, skill.sourceUrl);
 
   return (

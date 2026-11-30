@@ -1,6 +1,6 @@
-import type { SearchResult } from '@skills-manager/shared';
-
 import { compareText } from '#src/lib/sort.ts';
+
+import type { SearchResult } from '@skills-manager/shared';
 import type { FirstDirections, Sort } from '#src/lib/sort.ts';
 
 export type ResultSortKey = 'name' | 'source' | 'installs';

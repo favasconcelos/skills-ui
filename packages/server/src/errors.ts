@@ -1,4 +1,5 @@
 import { isCoreError } from '@skills-manager/core';
+
 import type { ApiError } from '@skills-manager/shared';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 

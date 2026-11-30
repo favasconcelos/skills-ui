@@ -1,4 +1,3 @@
-import type { SearchResult } from '@skills-manager/shared';
 import { useMemo } from 'react';
 
 import { Button } from '#src/components/ui/button.tsx';
@@ -8,10 +7,13 @@ import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { SortHeader } from '#src/components/ui/sort-header.tsx';
 import { Spinner } from '#src/components/ui/spinner.tsx';
 import { RESULT_FIRST_DIRECTIONS, sortResults } from '#src/features/add/sort-results.ts';
-import type { ResultSortKey } from '#src/features/add/sort-results.ts';
 import { useSort } from '#src/hooks/use-sort.ts';
 import { cn } from '#src/lib/cn.ts';
 import { formatCount } from '#src/lib/format.ts';
+
+import type { SearchResult } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
+import type { ResultSortKey } from '#src/features/add/sort-results.ts';
 
 const SOURCE_COLUMN = 'hidden w-64 shrink-0 sm:block';
 const INSTALLS_COLUMN = 'flex w-24 shrink-0 justify-end';
@@ -25,13 +27,17 @@ export interface SearchResultsProps {
   onPreview: (result: SearchResult) => void;
 }
 
+/**
+ * Sortable list of registry search results.
+ * @param props - Results, loading and error state, resolving id and preview handler.
+ */
 export function SearchResults({
   results,
   loading,
   error,
   resolvingId,
   onPreview,
-}: SearchResultsProps) {
+}: SearchResultsProps): ReactElement | null {
   const { sort, toggle } = useSort<ResultSortKey>(null, RESULT_FIRST_DIRECTIONS);
   const sorted = useMemo(() => sortResults(results ?? [], sort), [results, sort]);
 

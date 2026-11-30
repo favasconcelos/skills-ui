@@ -1,11 +1,11 @@
-import type { AddressInfo } from 'node:net';
-
 import { serve } from '@hono/node-server';
-import type { Core } from '@skills-manager/core';
-import type { Scope } from '@skills-manager/shared';
 
 import { createApp } from '#src/app.ts';
 import { createToken } from '#src/security.ts';
+
+import type { AddressInfo } from 'node:net';
+import type { Core } from '@skills-manager/core';
+import type { Scope } from '@skills-manager/shared';
 
 export interface StartServerOptions {
   core: Core;

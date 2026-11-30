@@ -1,19 +1,19 @@
-import type { CheckRequest, InstallRequest, Job, UpdateRequest } from '@skills-manager/shared';
-
 import { parseCheckOutput } from '#src/check-parser.ts';
 import { createJobManager } from '#src/job-manager.ts';
-import type { JobContext, JobManager } from '#src/job-manager.ts';
 import { createMutex } from '#src/mutex.ts';
 import { createSearchClient } from '#src/search-client.ts';
-import type { SearchClient, SearchClientOptions } from '#src/search-client.ts';
 import { defaultSkillsLib } from '#src/skills-lib.ts';
-import type { SkillsLib } from '#src/skills-lib.ts';
 import { buildCheckArgs, buildUpdateArgs, createSkillsRunner } from '#src/skills-runner.ts';
-import type { SkillsRunner } from '#src/skills-runner.ts';
 import { createSkillsService } from '#src/skills-service.ts';
-import type { SkillsService } from '#src/skills-service.ts';
 import { createSourceCache } from '#src/source-cache.ts';
 import { createSourceService } from '#src/source-service.ts';
+
+import type { CheckRequest, InstallRequest, Job, UpdateRequest } from '@skills-manager/shared';
+import type { JobContext, JobManager } from '#src/job-manager.ts';
+import type { SearchClient, SearchClientOptions } from '#src/search-client.ts';
+import type { SkillsLib } from '#src/skills-lib.ts';
+import type { SkillsRunner } from '#src/skills-runner.ts';
+import type { SkillsService } from '#src/skills-service.ts';
 import type { SourceService } from '#src/source-service.ts';
 
 export interface CoreOptions {

@@ -2,8 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-import type { Scope } from '@skills-manager/shared';
 import { z } from 'zod';
+
+import type { Scope } from '@skills-manager/shared';
 
 const lockEntrySchema = z.looseObject({
   source: z.string().optional(),

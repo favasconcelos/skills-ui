@@ -1,7 +1,9 @@
-import type { Agent, Scope } from '@skills-manager/shared';
 import { useState } from 'react';
 
 import { Checkbox } from '#src/components/ui/checkbox.tsx';
+
+import type { Agent, Scope } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 
 export interface AgentPickerProps {
   agents: readonly Agent[];
@@ -10,7 +12,11 @@ export interface AgentPickerProps {
   onChange: (selected: Set<string>) => void;
 }
 
-export function AgentPicker({ agents, scope, selected, onChange }: AgentPickerProps) {
+/**
+ * Lets the user choose which agents a skill is installed for.
+ * @param props - Available agents, scope, selection and change handler.
+ */
+export function AgentPicker({ agents, scope, selected, onChange }: AgentPickerProps): ReactElement {
   const [showAll, setShowAll] = useState(false);
   const usable = agents.filter((agent) => scope === 'project' || agent.supportsGlobal);
   const visible = usable.filter((agent) => showAll || agent.detected || selected.has(agent.id));

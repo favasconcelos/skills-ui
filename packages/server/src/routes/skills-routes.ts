@@ -1,14 +1,19 @@
 import { removeRequestSchema, scopeSchema } from '@skills-manager/shared';
-import type { RemoveResponse, SkillDetail, SkillListResponse } from '@skills-manager/shared';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import type { RouteDeps } from '#src/deps.ts';
 import { parseBody, parseQuery } from '#src/parse.ts';
 import { assertScopeEnabled } from '#src/scope-guard.ts';
 
+import type { RemoveResponse, SkillDetail, SkillListResponse } from '@skills-manager/shared';
+import type { RouteDeps } from '#src/deps.ts';
+
 const scopeQuerySchema = z.object({ scope: scopeSchema });
 
+/**
+ * Routes that list, inspect and remove installed skills.
+ * @param deps - Core services and allowed scopes.
+ */
 export function skillsRoutes({ core, scopes }: RouteDeps): Hono {
   const app = new Hono();
 

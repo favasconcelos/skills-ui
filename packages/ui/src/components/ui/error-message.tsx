@@ -3,12 +3,18 @@ import { CircleAlert } from 'lucide-react';
 import { ApiClientError } from '#src/lib/api-client.ts';
 import { cn } from '#src/lib/cn.ts';
 
+import type { ReactElement } from 'react';
+
 export interface ErrorMessageProps {
   error: unknown;
   className?: string;
 }
 
-export function ErrorMessage({ error, className }: ErrorMessageProps) {
+/**
+ * Error callout that shows the message and, when the API sent one, the suggested fix.
+ * @param props - The error and an optional className.
+ */
+export function ErrorMessage({ error, className }: ErrorMessageProps): ReactElement {
   const message = error instanceof Error ? error.message : 'Something went wrong.';
   const fix = error instanceof ApiClientError ? error.fix : undefined;
 

@@ -1,9 +1,10 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
 
 import { IconButton } from '#src/components/ui/icon-button.tsx';
 import { cn } from '#src/lib/cn.ts';
+
+import type { ReactElement, ReactNode } from 'react';
 
 export interface ModalProps {
   open: boolean;
@@ -15,7 +16,18 @@ export interface ModalProps {
   footer?: ReactNode;
 }
 
-export function Modal({ open, onClose, title, variant = 'dialog', children, footer }: ModalProps) {
+/**
+ * Dialog or side drawer built on the native `<dialog>` element.
+ * @param props - Open flag, close handler, title, variant, content and footer.
+ */
+export function Modal({
+  open,
+  onClose,
+  title,
+  variant = 'dialog',
+  children,
+  footer,
+}: ModalProps): ReactElement {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

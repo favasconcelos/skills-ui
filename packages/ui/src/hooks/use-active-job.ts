@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 
 import { ActiveJobContext } from '#src/contexts/active-job-context.ts';
+
 import type { ActiveJobContextValue } from '#src/contexts/active-job-context.ts';
 
 export function useActiveJob(): ActiveJobContextValue {

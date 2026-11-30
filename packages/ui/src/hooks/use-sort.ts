@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 
 import { nextSort } from '#src/lib/sort.ts';
+
 import type { FirstDirections, Sort } from '#src/lib/sort.ts';
 
 export interface SortState<K extends string> {

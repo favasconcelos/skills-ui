@@ -1,6 +1,9 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
+import { CoreError } from '#src/errors.ts';
+import { readLock } from '#src/lock-reader.ts';
+
 import type {
   Agent,
   RemoveRequest,
@@ -9,9 +12,6 @@ import type {
   Skill,
   SkillDetail,
 } from '@skills-manager/shared';
-
-import { CoreError } from '#src/errors.ts';
-import { readLock } from '#src/lock-reader.ts';
 import type { Mutex } from '#src/mutex.ts';
 import type { SkillsLib } from '#src/skills-lib.ts';
 

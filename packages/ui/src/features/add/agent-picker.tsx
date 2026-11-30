@@ -1,7 +1,8 @@
-import type { Agent, Scope } from '@skills-manager/shared';
 import { useState } from 'react';
 
 import { Checkbox } from '#src/components/ui/checkbox.tsx';
+
+import type { Agent, Scope } from '@skills-manager/shared';
 
 export interface AgentPickerProps {
   agents: readonly Agent[];

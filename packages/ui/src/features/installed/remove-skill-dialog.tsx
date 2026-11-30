@@ -1,9 +1,9 @@
-import type { Scope, Skill } from '@skills-manager/shared';
-
 import { Button } from '#src/components/ui/button.tsx';
 import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { Modal } from '#src/components/ui/modal.tsx';
 import { useRemoveSkills } from '#src/hooks/use-remove-skills.ts';
+
+import type { Scope, Skill } from '@skills-manager/shared';
 
 export interface RemoveSkillDialogProps {
   skill: Skill | null;

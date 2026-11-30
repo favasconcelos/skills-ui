@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
-import type { ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+
+import type { ClassValue } from 'clsx';
 
 /**
  * Joins conditional class names and resolves conflicting Tailwind utilities.

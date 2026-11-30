@@ -1,5 +1,6 @@
 import { SortHeader } from '#src/components/ui/sort-header.tsx';
 import { COLUMNS } from '#src/features/installed/skills-columns.ts';
+
 import type { SkillSort, SkillSortKey } from '#src/features/installed/sort-skills.ts';
 
 export interface SkillsTableHeaderProps {

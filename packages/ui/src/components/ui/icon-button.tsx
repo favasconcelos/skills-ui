@@ -1,8 +1,8 @@
-import type { ButtonHTMLAttributes } from 'react';
-
 import { buttonClasses } from '#src/components/ui/button-variants.ts';
-import type { ButtonVariantProps } from '#src/components/ui/button-variants.ts';
 import { cn } from '#src/lib/cn.ts';
+
+import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonVariantProps } from '#src/components/ui/button-variants.ts';
 
 export interface IconButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>, ButtonVariantProps {

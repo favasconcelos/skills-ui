@@ -1,7 +1,8 @@
 import ReactMarkdown from 'react-markdown';
-import type { Components } from 'react-markdown';
 
 import { stripFrontmatter } from '#src/lib/strip-frontmatter.ts';
+
+import type { Components } from 'react-markdown';
 
 const components: Components = {
   h1: (props) => <h1 className="mt-6 mb-3 text-xl font-semibold first:mt-0" {...props} />,

@@ -1,4 +1,3 @@
-import type { ResolvedSource, Scope, SearchResult } from '@skills-manager/shared';
 import { Search } from 'lucide-react';
 import { useState } from 'react';
 
@@ -12,6 +11,8 @@ import { SourcePreview } from '#src/features/add/source-preview.tsx';
 import { useDebouncedValue } from '#src/hooks/use-debounced-value.ts';
 import { useResolveSource } from '#src/hooks/use-resolve-source.ts';
 import { useSearchSkills } from '#src/hooks/use-search-skills.ts';
+
+import type { ResolvedSource, Scope, SearchResult } from '@skills-manager/shared';
 
 interface Preview {
   source: ResolvedSource;

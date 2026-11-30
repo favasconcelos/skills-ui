@@ -1,7 +1,8 @@
-import type { Job } from '@skills-manager/shared';
 import { expect, test } from 'vite-plus/test';
 
 import { AUTO_CHECK_TTL_MS, shouldAutoCheck } from '#src/lib/auto-check.ts';
+
+import type { Job } from '@skills-manager/shared';
 
 const NOW = new Date('2026-11-30T12:00:00.000Z').getTime();
 

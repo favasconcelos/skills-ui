@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-
 import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { Spinner } from '#src/components/ui/spinner.tsx';
+
+import type { ReactNode } from 'react';
 
 export interface PageShellProps {
   title: string;

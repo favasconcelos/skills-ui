@@ -1,7 +1,7 @@
-import type { InputHTMLAttributes } from 'react';
-
 import { focusStyles } from '#src/components/ui/control-styles.ts';
 import { cn } from '#src/lib/cn.ts';
+
+import type { InputHTMLAttributes } from 'react';
 
 export function Checkbox({
   className,

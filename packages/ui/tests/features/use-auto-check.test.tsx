@@ -1,11 +1,12 @@
-import type { Job } from '@skills-manager/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { afterEach, expect, test, vi } from 'vite-plus/test';
 
 import { ActiveJobContext } from '#src/contexts/active-job-context.ts';
 import { useAutoCheck } from '#src/hooks/use-auto-check.ts';
+
+import type { Job } from '@skills-manager/shared';
+import type { ReactNode } from 'react';
 
 afterEach(() => {
   cleanup();

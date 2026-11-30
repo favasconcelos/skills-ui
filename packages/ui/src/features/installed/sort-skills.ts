@@ -1,7 +1,7 @@
-import type { Skill } from '@skills-manager/shared';
-
-import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 import { compareText, nullsLast } from '#src/lib/sort.ts';
+
+import type { Skill } from '@skills-manager/shared';
+import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 import type { FirstDirections, Sort } from '#src/lib/sort.ts';
 
 export type SkillSortKey = 'name' | 'source' | 'updated' | 'status';

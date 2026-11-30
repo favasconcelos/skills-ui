@@ -14,6 +14,21 @@ export default defineConfig({
   fmt: {
     ignorePatterns: ['**/dist/**'],
     singleQuote: true,
-    sortImports: true,
+    sortImports: {
+      groups: [
+        'builtin',
+        'external',
+        ['internal', 'subpath'],
+        ['parent', 'sibling', 'index'],
+        'type-builtin',
+        { newlinesBetween: false },
+        'type-external',
+        { newlinesBetween: false },
+        ['type-internal', 'type-subpath'],
+        { newlinesBetween: false },
+        ['type-parent', 'type-sibling', 'type-index'],
+        'unknown',
+      ],
+    },
   },
 });

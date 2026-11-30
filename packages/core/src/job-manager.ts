@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
 import type { CheckResult, Job, JobEvent, JobKind, Scope } from '@skills-manager/shared';
-
 import type { Mutex } from '#src/mutex.ts';
 
 const MAX_JOBS = 50;

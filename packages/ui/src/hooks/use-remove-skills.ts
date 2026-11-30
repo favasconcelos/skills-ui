@@ -1,9 +1,10 @@
 import { removeResponseSchema } from '@skills-manager/shared';
-import type { RemoveRequest } from '@skills-manager/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { apiRequest } from '#src/lib/api-client.ts';
 import { queryKeys } from '#src/lib/query-keys.ts';
+
+import type { RemoveRequest } from '@skills-manager/shared';
 
 export function useRemoveSkills() {
   const queryClient = useQueryClient();

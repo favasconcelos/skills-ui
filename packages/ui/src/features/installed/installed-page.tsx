@@ -1,16 +1,13 @@
-import type { Scope, Skill } from '@skills-manager/shared';
 import { useMemo, useState } from 'react';
 
 import { PageShell } from '#src/components/layout/page-shell.tsx';
 import { Button } from '#src/components/ui/button.tsx';
 import { EmptyState } from '#src/components/ui/empty-state.tsx';
 import { filterSkills } from '#src/features/installed/filter-skills.ts';
-import type { SkillFilters } from '#src/features/installed/filter-skills.ts';
 import { RemoveSkillDialog } from '#src/features/installed/remove-skill-dialog.tsx';
 import { SkillDetailDrawer } from '#src/features/installed/skill-detail-drawer.tsx';
 import { SkillRow } from '#src/features/installed/skill-row.tsx';
 import { getUpdateState } from '#src/features/installed/skill-update-state.ts';
-import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 import { SkillsTableHeader } from '#src/features/installed/skills-table-header.tsx';
 import { SkillsToolbar } from '#src/features/installed/skills-toolbar.tsx';
 import {
@@ -18,7 +15,6 @@ import {
   SKILL_FIRST_DIRECTIONS,
   sortSkills,
 } from '#src/features/installed/sort-skills.ts';
-import type { SkillSortKey } from '#src/features/installed/sort-skills.ts';
 import { useAgents } from '#src/hooks/use-agents.ts';
 import { useAutoCheck } from '#src/hooks/use-auto-check.ts';
 import { useCheckUpdates } from '#src/hooks/use-check-updates.ts';
@@ -28,6 +24,11 @@ import { useSort } from '#src/hooks/use-sort.ts';
 import { useUpdateSkills } from '#src/hooks/use-update-skills.ts';
 import { useUpdateStatus } from '#src/hooks/use-update-status.ts';
 import { formatRelative } from '#src/lib/format.ts';
+
+import type { Scope, Skill } from '@skills-manager/shared';
+import type { SkillFilters } from '#src/features/installed/filter-skills.ts';
+import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
+import type { SkillSortKey } from '#src/features/installed/sort-skills.ts';
 
 const INITIAL_FILTERS: SkillFilters = { query: '', agent: '', status: 'all' };
 

@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 
 import { focusStyles } from '#src/components/ui/control-styles.ts';
 import { cn } from '#src/lib/cn.ts';
+
 import type { Sort } from '#src/lib/sort.ts';
 
 export interface SortHeaderProps<K extends string> {

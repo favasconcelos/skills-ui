@@ -1,4 +1,3 @@
-import type { Agent, Scope } from '@skills-manager/shared';
 import { Suspense, lazy } from 'react';
 
 import { Badge } from '#src/components/ui/badge.tsx';
@@ -7,6 +6,8 @@ import { Modal } from '#src/components/ui/modal.tsx';
 import { Spinner } from '#src/components/ui/spinner.tsx';
 import { useSkillDetail } from '#src/hooks/use-skill-detail.ts';
 import { formatRelative } from '#src/lib/format.ts';
+
+import type { Agent, Scope } from '@skills-manager/shared';
 
 const MarkdownView = lazy(() =>
   import('#src/components/markdown-view.tsx').then((module) => ({ default: module.MarkdownView })),

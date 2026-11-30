@@ -1,8 +1,9 @@
-import type { Skill } from '@skills-manager/shared';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vite-plus/test';
 
 import { SkillRow } from '#src/features/installed/skill-row.tsx';
+
+import type { Skill } from '@skills-manager/shared';
 
 afterEach(cleanup);
 

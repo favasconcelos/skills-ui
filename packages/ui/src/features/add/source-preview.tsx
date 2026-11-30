@@ -1,4 +1,3 @@
-import type { ResolvedSource, Scope } from '@skills-manager/shared';
 import { useState } from 'react';
 
 import { Button } from '#src/components/ui/button.tsx';
@@ -7,6 +6,8 @@ import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { AgentPicker } from '#src/features/add/agent-picker.tsx';
 import { useAgents } from '#src/hooks/use-agents.ts';
 import { useInstall } from '#src/hooks/use-install.ts';
+
+import type { ResolvedSource, Scope } from '@skills-manager/shared';
 
 export interface SourcePreviewProps {
   source: ResolvedSource;

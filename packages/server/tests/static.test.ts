@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, expect, test } from 'vite-plus/test';
 
 import { createTestApp } from './helpers.ts';
+
 import type { TestApp } from './helpers.ts';
 
 let dir: string;

@@ -1,4 +1,5 @@
 import { apiErrorSchema } from '@skills-manager/shared';
+
 import type { ZodType } from 'zod';
 
 export class ApiClientError extends Error {

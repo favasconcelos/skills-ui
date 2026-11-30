@@ -1,4 +1,3 @@
-import type { SearchResult } from '@skills-manager/shared';
 import { useMemo } from 'react';
 
 import { Button } from '#src/components/ui/button.tsx';
@@ -8,10 +7,12 @@ import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { SortHeader } from '#src/components/ui/sort-header.tsx';
 import { Spinner } from '#src/components/ui/spinner.tsx';
 import { RESULT_FIRST_DIRECTIONS, sortResults } from '#src/features/add/sort-results.ts';
-import type { ResultSortKey } from '#src/features/add/sort-results.ts';
 import { useSort } from '#src/hooks/use-sort.ts';
 import { cn } from '#src/lib/cn.ts';
 import { formatCount } from '#src/lib/format.ts';
+
+import type { SearchResult } from '@skills-manager/shared';
+import type { ResultSortKey } from '#src/features/add/sort-results.ts';
 
 const SOURCE_COLUMN = 'hidden w-64 shrink-0 sm:block';
 const INSTALLS_COLUMN = 'flex w-24 shrink-0 justify-end';

@@ -1,9 +1,10 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
 
 import { IconButton } from '#src/components/ui/icon-button.tsx';
 import { cn } from '#src/lib/cn.ts';
+
+import type { ReactNode } from 'react';
 
 export interface ModalProps {
   open: boolean;

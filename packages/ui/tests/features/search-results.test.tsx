@@ -1,8 +1,9 @@
-import type { SearchResult } from '@skills-manager/shared';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vite-plus/test';
 
 import { SearchResults } from '#src/features/add/search-results.tsx';
+
+import type { SearchResult } from '@skills-manager/shared';
 
 afterEach(cleanup);
 

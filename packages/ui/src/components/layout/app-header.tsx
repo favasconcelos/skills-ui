@@ -1,8 +1,9 @@
-import type { Scope } from '@skills-manager/shared';
 import { Layers } from 'lucide-react';
 
 import { SegmentedControl } from '#src/components/ui/segmented-control.tsx';
 import { cn } from '#src/lib/cn.ts';
+
+import type { Scope } from '@skills-manager/shared';
 
 export type View = 'installed' | 'add';
 

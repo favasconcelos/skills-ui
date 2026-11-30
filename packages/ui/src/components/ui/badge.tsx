@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority';
-import type { VariantProps } from 'class-variance-authority';
-import type { HTMLAttributes } from 'react';
 
 import { cn } from '#src/lib/cn.ts';
+
+import type { VariantProps } from 'class-variance-authority';
+import type { HTMLAttributes } from 'react';
 
 const badge = cva(
   'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium',

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import { Badge } from '#src/components/ui/badge.tsx';
+
 import type { JobStream } from '#src/hooks/use-job-stream.ts';
 
 const TONE = {

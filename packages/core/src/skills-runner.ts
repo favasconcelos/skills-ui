@@ -1,9 +1,9 @@
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 
-import type { Scope } from '@skills-manager/shared';
-
 import { CoreError } from '#src/errors.ts';
+
+import type { Scope } from '@skills-manager/shared';
 
 // eslint-disable-next-line no-control-regex
 const ANSI = /\u001b\[[0-9;?]*[A-Za-z]/g;

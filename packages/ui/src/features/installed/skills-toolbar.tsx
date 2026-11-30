@@ -1,9 +1,10 @@
-import type { Agent } from '@skills-manager/shared';
 import { Search } from 'lucide-react';
 
 import { SegmentedControl } from '#src/components/ui/segmented-control.tsx';
 import { SelectField } from '#src/components/ui/select-field.tsx';
 import { TextField } from '#src/components/ui/text-field.tsx';
+
+import type { Agent } from '@skills-manager/shared';
 import type { SkillFilters, StatusFilter } from '#src/features/installed/filter-skills.ts';
 
 const STATUS_OPTIONS: readonly { value: StatusFilter; label: string }[] = [

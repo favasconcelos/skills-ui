@@ -1,8 +1,8 @@
-import type { VariantProps } from 'class-variance-authority';
-import type { InputHTMLAttributes } from 'react';
-
 import { controlSize, fieldStyles, focusStyles } from '#src/components/ui/control-styles.ts';
 import { cn } from '#src/lib/cn.ts';
+
+import type { VariantProps } from 'class-variance-authority';
+import type { InputHTMLAttributes } from 'react';
 
 export interface TextFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>, VariantProps<typeof controlSize> {}

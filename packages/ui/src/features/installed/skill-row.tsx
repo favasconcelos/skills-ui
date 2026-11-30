@@ -10,6 +10,7 @@ import { cn } from '#src/lib/cn.ts';
 import { formatRelative, sourceHref } from '#src/lib/format.ts';
 
 import type { Skill } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 
 const ROW_TONE: Record<UpdateState, string> = {
@@ -54,6 +55,10 @@ export interface SkillRowProps {
   onRemove: (skill: Skill) => void;
 }
 
+/**
+ * One row of the installed skills table.
+ * @param props - Skill, update state, busy flag and action handlers.
+ */
 export function SkillRow({
   skill,
   state,
@@ -62,7 +67,7 @@ export function SkillRow({
   onOpen,
   onUpdate,
   onRemove,
-}: SkillRowProps) {
+}: SkillRowProps): ReactElement {
   const href = sourceHref(skill.source, skill.sourceUrl);
 
   return (

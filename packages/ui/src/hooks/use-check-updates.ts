@@ -5,14 +5,21 @@ import { useActiveJob } from '#src/hooks/use-active-job.ts';
 import { apiRequest } from '#src/lib/api-client.ts';
 import { queryKeys } from '#src/lib/query-keys.ts';
 
-import type { CheckRequest } from '@skills-manager/shared';
+import type { CheckRequest, JobResponse } from '@skills-manager/shared';
+import type { UseMutationResult } from '@tanstack/react-query';
 
 export interface UseCheckUpdatesOptions {
   /** Open the activity panel on the new job. Defaults to true. */
   openPanel?: boolean;
 }
 
-export function useCheckUpdates({ openPanel = true }: UseCheckUpdatesOptions = {}) {
+/**
+ * Starts an update check job.
+ * @param options - Whether to open the activity panel on the new job.
+ */
+export function useCheckUpdates({
+  openPanel = true,
+}: UseCheckUpdatesOptions = {}): UseMutationResult<JobResponse, Error, CheckRequest> {
   const queryClient = useQueryClient();
   const { openJob } = useActiveJob();
 

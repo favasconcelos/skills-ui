@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { focusStyles } from '#src/components/ui/control-styles.ts';
 import { cn } from '#src/lib/cn.ts';
 
+import type { ReactElement } from 'react';
 import type { Sort } from '#src/lib/sort.ts';
 
 export interface SortHeaderProps<K extends string> {
@@ -14,6 +15,10 @@ export interface SortHeaderProps<K extends string> {
   className?: string;
 }
 
+/**
+ * Column header button that shows and toggles the sort direction.
+ * @param props - Label, sort key, current sort and change handler.
+ */
 export function SortHeader<K extends string>({
   label,
   sortKey,
@@ -21,7 +26,7 @@ export function SortHeader<K extends string>({
   onSort,
   align = 'left',
   className,
-}: SortHeaderProps<K>) {
+}: SortHeaderProps<K>): ReactElement {
   const active = sort?.key === sortKey;
   const Icon = !active ? ChevronsUpDown : sort.direction === 'asc' ? ArrowUp : ArrowDown;
   const description = active

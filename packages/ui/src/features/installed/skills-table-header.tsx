@@ -1,6 +1,7 @@
 import { SortHeader } from '#src/components/ui/sort-header.tsx';
 import { COLUMNS } from '#src/features/installed/skills-columns.ts';
 
+import type { ReactElement } from 'react';
 import type { SkillSort, SkillSortKey } from '#src/features/installed/sort-skills.ts';
 
 export interface SkillsTableHeaderProps {
@@ -8,7 +9,11 @@ export interface SkillsTableHeaderProps {
   onSort: (key: SkillSortKey) => void;
 }
 
-export function SkillsTableHeader({ sort, onSort }: SkillsTableHeaderProps) {
+/**
+ * Sortable column headers for the installed skills table.
+ * @param props - Current sort and change handler.
+ */
+export function SkillsTableHeader({ sort, onSort }: SkillsTableHeaderProps): ReactElement {
   const header = { sort, onSort };
 
   return (

@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 import { cn } from '#src/lib/cn.ts';
 
 import type { VariantProps } from 'class-variance-authority';
-import type { HTMLAttributes } from 'react';
+import type { HTMLAttributes, ReactElement } from 'react';
 
 const badge = cva(
   'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium',
@@ -23,6 +23,10 @@ const badge = cva(
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badge> {}
 
-export function Badge({ tone, className, ...rest }: BadgeProps) {
+/**
+ * Small status label coloured by tone.
+ * @param props - Tone and standard span attributes.
+ */
+export function Badge({ tone, className, ...rest }: BadgeProps): ReactElement {
   return <span className={cn(badge({ tone }), className)} {...rest} />;
 }

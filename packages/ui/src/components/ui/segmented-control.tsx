@@ -1,6 +1,8 @@
 import { focusStyles } from '#src/components/ui/control-styles.ts';
 import { cn } from '#src/lib/cn.ts';
 
+import type { ReactElement } from 'react';
+
 export interface SegmentedOption<T extends string> {
   value: T;
   label: string;
@@ -14,13 +16,17 @@ export interface SegmentedControlProps<T extends string> {
   className?: string;
 }
 
+/**
+ * Single-choice control rendered as a row of buttons.
+ * @param props - Accessible label, options, selected value and change handler.
+ */
 export function SegmentedControl<T extends string>({
   label,
   options,
   value,
   onChange,
   className,
-}: SegmentedControlProps<T>) {
+}: SegmentedControlProps<T>): ReactElement {
   return (
     <div
       role="radiogroup"

@@ -10,9 +10,13 @@ import { JobsPanel } from '#src/features/jobs/jobs-panel.tsx';
 import { useAppConfig } from '#src/hooks/use-app-config.ts';
 
 import type { Scope } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 import type { View } from '#src/components/layout/app-header.tsx';
 
-export function App() {
+/**
+ * Root component: picks the scope and view, and hosts the activity panel.
+ */
+export function App(): ReactElement {
   const config = useAppConfig();
   const [view, setView] = useState<View>('installed');
   const [chosenScope, setChosenScope] = useState<Scope | null>(null);

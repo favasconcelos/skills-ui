@@ -4,9 +4,13 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '#src/lib/api-client.ts';
 import { queryKeys } from '#src/lib/query-keys.ts';
 
-import type { RemoveRequest } from '@skills-manager/shared';
+import type { RemoveRequest, RemoveResponse } from '@skills-manager/shared';
+import type { UseMutationResult } from '@tanstack/react-query';
 
-export function useRemoveSkills() {
+/**
+ * Removes skills and refreshes the skills queries.
+ */
+export function useRemoveSkills(): UseMutationResult<RemoveResponse, Error, RemoveRequest> {
   const queryClient = useQueryClient();
 
   return useMutation({

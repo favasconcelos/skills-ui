@@ -2,6 +2,7 @@ import ReactMarkdown from 'react-markdown';
 
 import { stripFrontmatter } from '#src/lib/strip-frontmatter.ts';
 
+import type { ReactElement } from 'react';
 import type { Components } from 'react-markdown';
 
 const components: Components = {
@@ -49,6 +50,10 @@ const components: Components = {
   td: (props) => <td className="border border-border px-2 py-1" {...props} />,
 };
 
-export function MarkdownView({ content }: { content: string }) {
+/**
+ * Renders markdown text with the app typography.
+ * @param props - Markdown source in `content`.
+ */
+export function MarkdownView({ content }: { content: string }): ReactElement {
   return <ReactMarkdown components={components}>{stripFrontmatter(content)}</ReactMarkdown>;
 }

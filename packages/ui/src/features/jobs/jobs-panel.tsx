@@ -8,7 +8,12 @@ import { useJobStream } from '#src/hooks/use-job-stream.ts';
 import { useJobs } from '#src/hooks/use-jobs.ts';
 import { cn } from '#src/lib/cn.ts';
 
-export function JobsPanel() {
+import type { ReactElement } from 'react';
+
+/**
+ * Collapsible activity panel listing jobs and streaming the selected one.
+ */
+export function JobsPanel(): ReactElement | null {
   const { activeJobId, openJob } = useActiveJob();
   const { data: jobs = [] } = useJobs();
   const [expanded, setExpanded] = useState(false);

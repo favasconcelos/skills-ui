@@ -8,6 +8,7 @@ import { useSkillDetail } from '#src/hooks/use-skill-detail.ts';
 import { formatRelative } from '#src/lib/format.ts';
 
 import type { Agent, Scope } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 
 const MarkdownView = lazy(() =>
   import('#src/components/markdown-view.tsx').then((module) => ({ default: module.MarkdownView })),
@@ -29,7 +30,16 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export function SkillDetailDrawer({ name, scope, agents, onClose }: SkillDetailDrawerProps) {
+/**
+ * Drawer showing a skill's metadata, agents and SKILL.md.
+ * @param props - Skill name, scope, agents and close handler.
+ */
+export function SkillDetailDrawer({
+  name,
+  scope,
+  agents,
+  onClose,
+}: SkillDetailDrawerProps): ReactElement {
   const { data, isLoading, error } = useSkillDetail(scope, name);
   const agentNames = new Map(agents.map((agent) => [agent.id, agent.name]));
 

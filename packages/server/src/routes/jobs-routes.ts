@@ -15,6 +15,10 @@ function isFinished(event: JobEvent): boolean {
   );
 }
 
+/**
+ * Routes that start update and check jobs and read or stream job state.
+ * @param deps - Core services and allowed scopes.
+ */
 export function jobsRoutes({ core, scopes }: RouteDeps): Hono {
   const app = new Hono();
 

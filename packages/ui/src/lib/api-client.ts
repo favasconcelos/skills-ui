@@ -2,6 +2,7 @@ import { apiErrorSchema } from '@skills-manager/shared';
 
 import type { ZodType } from 'zod';
 
+/** Error raised for a failed API call, carrying the HTTP status, error code and optional fix. */
 export class ApiClientError extends Error {
   readonly status: number;
   readonly code: string;

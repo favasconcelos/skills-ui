@@ -8,6 +8,7 @@ import { useAgents } from '#src/hooks/use-agents.ts';
 import { useInstall } from '#src/hooks/use-install.ts';
 
 import type { ResolvedSource, Scope } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 
 export interface SourcePreviewProps {
   source: ResolvedSource;
@@ -17,13 +18,17 @@ export interface SourcePreviewProps {
   onInstalled: () => void;
 }
 
+/**
+ * Lists the skills found in a source and installs the selected ones.
+ * @param props - Resolved source, scope, preselected skills and handlers.
+ */
 export function SourcePreview({
   source,
   scope,
   preselect,
   onCancel,
   onInstalled,
-}: SourcePreviewProps) {
+}: SourcePreviewProps): ReactElement {
   const agents = useAgents();
   const install = useInstall();
 

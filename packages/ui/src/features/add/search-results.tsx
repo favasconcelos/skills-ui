@@ -12,6 +12,7 @@ import { cn } from '#src/lib/cn.ts';
 import { formatCount } from '#src/lib/format.ts';
 
 import type { SearchResult } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 import type { ResultSortKey } from '#src/features/add/sort-results.ts';
 
 const SOURCE_COLUMN = 'hidden w-64 shrink-0 sm:block';
@@ -26,13 +27,17 @@ export interface SearchResultsProps {
   onPreview: (result: SearchResult) => void;
 }
 
+/**
+ * Sortable list of registry search results.
+ * @param props - Results, loading and error state, resolving id and preview handler.
+ */
 export function SearchResults({
   results,
   loading,
   error,
   resolvingId,
   onPreview,
-}: SearchResultsProps) {
+}: SearchResultsProps): ReactElement | null {
   const { sort, toggle } = useSort<ResultSortKey>(null, RESULT_FIRST_DIRECTIONS);
   const sorted = useMemo(() => sortResults(results ?? [], sort), [results, sort]);
 

@@ -5,6 +5,7 @@ import { SelectField } from '#src/components/ui/select-field.tsx';
 import { TextField } from '#src/components/ui/text-field.tsx';
 
 import type { Agent } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 import type { SkillFilters, StatusFilter } from '#src/features/installed/filter-skills.ts';
 
 const STATUS_OPTIONS: readonly { value: StatusFilter; label: string }[] = [
@@ -19,7 +20,11 @@ export interface SkillsToolbarProps {
   agents: readonly Agent[];
 }
 
-export function SkillsToolbar({ filters, onChange, agents }: SkillsToolbarProps) {
+/**
+ * Text, agent and status filters above the installed skills table.
+ * @param props - Filters, change handler and available agents.
+ */
+export function SkillsToolbar({ filters, onChange, agents }: SkillsToolbarProps): ReactElement {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div className="relative min-w-56 flex-1">

@@ -13,13 +13,24 @@ import { useResolveSource } from '#src/hooks/use-resolve-source.ts';
 import { useSearchSkills } from '#src/hooks/use-search-skills.ts';
 
 import type { ResolvedSource, Scope, SearchResult } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 
 interface Preview {
   source: ResolvedSource;
   preselect: string | null;
 }
 
-export function AddPage({ scope, onInstalled }: { scope: Scope; onInstalled: () => void }) {
+/**
+ * Add view: search the registry or paste a source to preview and install skills.
+ * @param props - Active scope and a callback fired after an install starts.
+ */
+export function AddPage({
+  scope,
+  onInstalled,
+}: {
+  scope: Scope;
+  onInstalled: () => void;
+}): ReactElement {
   const [input, setInput] = useState('');
   const [preview, setPreview] = useState<Preview | null>(null);
   const [resolvingId, setResolvingId] = useState<string | null>(null);

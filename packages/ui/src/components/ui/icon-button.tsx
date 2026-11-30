@@ -1,7 +1,7 @@
 import { buttonClasses } from '#src/components/ui/button-variants.ts';
 import { cn } from '#src/lib/cn.ts';
 
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, ReactElement } from 'react';
 import type { ButtonVariantProps } from '#src/components/ui/button-variants.ts';
 
 export interface IconButtonProps
@@ -11,6 +11,10 @@ export interface IconButtonProps
 
 const squareSize = { xs: 'w-6', sm: 'w-8', md: 'w-9', lg: 'w-10' } as const;
 
+/**
+ * Square icon-only button; `label` becomes its accessible name.
+ * @param props - Accessible label, variant, size and standard button attributes.
+ */
 export function IconButton({
   variant = 'ghost',
   size = 'sm',
@@ -18,7 +22,7 @@ export function IconButton({
   className,
   type = 'button',
   ...rest
-}: IconButtonProps) {
+}: IconButtonProps): ReactElement {
   return (
     <button
       type={type}

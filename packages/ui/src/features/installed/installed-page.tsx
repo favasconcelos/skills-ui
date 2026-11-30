@@ -26,13 +26,18 @@ import { useUpdateStatus } from '#src/hooks/use-update-status.ts';
 import { formatRelative } from '#src/lib/format.ts';
 
 import type { Scope, Skill } from '@skills-manager/shared';
+import type { ReactElement } from 'react';
 import type { SkillFilters } from '#src/features/installed/filter-skills.ts';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 import type { SkillSortKey } from '#src/features/installed/sort-skills.ts';
 
 const INITIAL_FILTERS: SkillFilters = { query: '', agent: '', status: 'all' };
 
-export function InstalledPage({ scope }: { scope: Scope }) {
+/**
+ * Installed view: filterable, sortable table of skills with update and remove actions.
+ * @param props - Active scope.
+ */
+export function InstalledPage({ scope }: { scope: Scope }): ReactElement {
   const skills = useSkills(scope);
   const agents = useAgents();
   const jobs = useJobs();

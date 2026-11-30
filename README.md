@@ -1,0 +1,69 @@
+# skills-manager
+
+A local browser UI to manage installed agent skills (list, inspect, search, install, update, remove), built on top of the [`skills`](https://github.com/vercel-labs/skills) package.
+
+```bash
+skills-manager            # global skills (default)
+skills-manager -l         # project skills of the current directory
+skills-manager -g -l      # both, with a scope switcher in the UI
+skills-manager --no-open -p 4321
+```
+
+The command starts a server on `127.0.0.1`, prints a one-time `?t=<token>` URL and opens it in the browser.
+
+## Run it locally
+
+```bash
+npm install
+npm run build
+(cd packages/cli && npm link)      # exposes the `skills-manager` binary
+skills-manager
+```
+
+Without linking: `node packages/cli/dist/cli.mjs`.
+
+## Layout
+
+| Package                  | Responsibility                                                                                        |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `@skills-manager/shared` | zod schemas and types shared by the API and the UI (the contract)                                     |
+| `@skills-manager/core`   | wraps the `skills` library; lock-file reader, job manager, search client, child-process runner        |
+| `@skills-manager/server` | Hono app: guarded JSON API, SSE job streams, static UI                                                |
+| `@skills-manager/ui`     | React + Tailwind v4 + TanStack Query front end                                                        |
+| `@skills-manager/cli`    | `skills-manager` binary (citty). Bundles `shared`, `core` and `server`; `ui` is served from its build |
+
+Dependencies point one way: `cli → server → core → shared`, `ui → shared`.
+Packages import their own files through the `#src/*` subpath import (`package.json` `imports`), so workspace sources resolve correctly when consumed by other packages.
+
+## How operations map to `skills`
+
+| Operation        | Implementation                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| list, remove     | library API (`listSkills`, `removeSkills`), merged with the lock file                   |
+| search           | `skills.sh/api/search` proxied by the server                                            |
+| preview, install | library API (`resolveSource` then `installSkills`), run as a job                        |
+| check, update    | the pinned `skills` CLI as a child process (the API has no equivalent); output streamed |
+
+"Update available" badges come from parsing `skills check` output (`↑ <name> has an update`). The CLI has no JSON mode, so a format change upstream would only hide the badges; updating still works.
+
+All write operations are serialized through one mutex because they share the same lock file.
+
+## Security model
+
+- Binds to `127.0.0.1` only.
+- A random per-launch token is exchanged for an HttpOnly, SameSite=Strict cookie; every `/api` call requires it.
+- `Host` must be a loopback name and any `Origin` must equal `Host` (DNS rebinding and cross-site protection). No CORS headers are sent.
+- Skill names passed to the child process may not start with `-`.
+- Telemetry is disabled for library calls and the child process.
+
+## Development
+
+```bash
+npm run check   # lint, format and type check (vite-plus)
+npm test        # all packages, sequentially
+npm run build   # ui, then the cli bundle
+```
+
+- `SKILLS_MANAGER_UI_DIR` overrides where the server looks for the built UI (default: `packages/ui/dist`).
+- Tests never touch real skills: the integration test points `HOME` at a temp directory and installs from a local fixture.
+- No UI dev server yet; use `npm run dev -w @skills-manager/ui` (watch build) and reload.

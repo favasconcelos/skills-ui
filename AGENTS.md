@@ -80,7 +80,18 @@ Always write one; never leave it empty or auto-filled from the branch name. Incl
 - **Summary**: what changed and why, in a few sentences or bullets.
 - **Changes**: notable changes per package, when more than one is touched.
 - **Verification**: the commands run (`npm run check`, `npm test`, `npm run build`) with their results, plus any manual checks.
+- **Screenshots**: required for any UI change (see below). Omit for changes with no visible effect.
 - **Notes**: breaking changes, follow-ups, security-model impact, or anything a reviewer should look at first. Omit if there is nothing to say.
+
+### Screenshots for UI changes
+
+A UI change is anything that alters what `packages/ui` renders: components, styles, tokens, copy, layout. A PR with one must show before and after screenshots, side by side, in the PR description.
+
+- Capture **before** from `main` and **after** from the branch, with the same viewport, theme, data and UI state, so the only difference is the change. Rebuild the UI (`npm run build -w @skills-manager/ui`) before capturing the after.
+- Cover every affected screen or state (e.g. empty, loading, error, open dialog or drawer), not just the happy path.
+- Lay them out as a table with a Before column and an After column, one row per screen or state, with a short label.
+- Keep personal data out of the images: the one-time `?t=<token>` URL, and local paths or skill names that should not be public. Use a temp `HOME` with fixture skills (as the tests do) when in doubt.
+- Embed the images in the PR description; do not commit screenshots to the repo.
 
 ## Before opening a PR
 
@@ -89,4 +100,5 @@ Work is not done until lint and tests pass. Fix every failure; do not skip, disa
 1. `npm run check`
 2. `npm test`
 3. `npm run build` if you touched `ui`, `cli` or build config.
-4. Confirm `git status` shows no unintended files.
+4. For UI changes, capture the before and after screenshots for the PR description.
+5. Confirm `git status` shows no unintended files.

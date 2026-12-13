@@ -1,6 +1,10 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { expect, test } from 'vite-plus/test';
 
-import { fakeRunner, createTestApp } from './helpers.ts';
+import { fakeLib, fakeRunner, createTestApp } from './helpers.ts';
 
 function post(body: unknown): RequestInit {
   return {
@@ -85,6 +89,104 @@ test('GET /api/skills/:name: returns 404 for an unknown skill', async () => {
   // Assert
   expect(response.status).toBe(404);
   expect(await response.json()).toMatchObject({ error: { code: 'NOT_FOUND' } });
+});
+
+test('GET /api/skills/:name: returns the skill detail and its files', async () => {
+  // Arrange
+  const path = await mkdtemp(join(tmpdir(), 'sm-detail-'));
+  await writeFile(join(path, 'SKILL.md'), '# Demo skill\n');
+  const lib = fakeLib({
+    listSkills: async () => ({
+      skills: [
+        {
+          name: 'demo',
+          description: 'Demo skill',
+          scope: 'global',
+          path,
+          agents: ['claude-code'],
+          source: 'a/b',
+          status: 'tracked',
+          targets: [],
+        },
+      ],
+      lockFiles: {
+        project: join(path, 'skills-lock.json'),
+        global: join(path, '.skill-lock.json'),
+      },
+    }),
+  });
+  const { request } = createTestApp({ lib });
+
+  try {
+    // Act
+    const response = await request('/api/skills/demo?scope=global');
+    const body = (await response.json()) as { content: string; files: string[] };
+
+    // Assert
+    expect(response.status).toBe(200);
+    expect(body.content).toContain('# Demo skill');
+    expect(body.files).toEqual(['SKILL.md']);
+  } finally {
+    await rm(path, { recursive: true, force: true });
+  }
+});
+
+test('GET /api/agents: marks which supported agents are detected', async () => {
+  // Arrange
+  const lib = fakeLib({
+    detectAgents: async () => ({
+      agents: [
+        {
+          id: 'claude-code',
+          name: 'Claude Code',
+          projectSkillsDir: '.claude/skills',
+          globalSkillsDir: '/home/.claude/skills',
+          universal: false,
+        },
+      ],
+    }),
+    getSupportedAgents: () => [
+      {
+        id: 'claude-code',
+        name: 'Claude Code',
+        projectSkillsDir: '.claude/skills',
+        globalSkillsDir: '/home/.claude/skills',
+        universal: false,
+      },
+      {
+        id: 'codex',
+        name: 'Codex',
+        projectSkillsDir: '.codex/skills',
+        globalSkillsDir: null,
+        universal: true,
+      },
+    ],
+  });
+  const { request } = createTestApp({ lib });
+
+  // Act
+  const response = await request('/api/agents');
+
+  // Assert
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({
+    agents: [
+      {
+        id: 'claude-code',
+        name: 'Claude Code',
+        detected: true,
+        universal: false,
+        supportsGlobal: true,
+      },
+      {
+        id: 'codex',
+        name: 'Codex',
+        detected: false,
+        universal: true,
+        supportsGlobal: false,
+      },
+    ],
+  });
 });
 
 test('POST /api/skills/remove: validates the body', async () => {

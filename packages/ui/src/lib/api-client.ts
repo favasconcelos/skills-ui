@@ -44,7 +44,7 @@ export async function apiRequest<T>(
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
-    throw new ApiClientError(0, 'NETWORK', 'Cannot reach the skills-manager server.');
+    throw new ApiClientError(0, 'NETWORK', 'Cannot reach the skills-ui server.');
   }
 
   const json: unknown = await response.json().catch(() => null);

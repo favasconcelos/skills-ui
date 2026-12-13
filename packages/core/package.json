@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@skills-ui/shared": "0.0.0",
-    "skills": "1.9.1",
+    "skills": "1.10.1",
     "zod": "4.6.7"
   }
 }

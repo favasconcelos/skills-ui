@@ -1,5 +1,7 @@
 # skills-ui
 
+[![npm](https://img.shields.io/npm/v/skills-ui)](https://www.npmjs.com/package/skills-ui) [![CI](https://github.com/favasconcelos/skills-ui/actions/workflows/ci.yml/badge.svg?branch=main&label=CI)](https://github.com/favasconcelos/skills-ui/actions/workflows/ci.yml) [![license](https://img.shields.io/npm/l/skills-ui)](LICENSE)
+
 A local browser UI to manage installed agent skills (list, inspect, search, install, update, remove), built on top of the [`skills`](https://github.com/vercel-labs/skills) package.
 
 ```bash
@@ -79,10 +81,26 @@ npm run build   # ui, then the cli bundle
 - Tests never touch real skills: the integration test points `HOME` at a temp directory and installs from a local fixture.
 - No UI dev server yet; use `npm run dev -w @skills-ui/ui` (watch build) and reload.
 
-## Publishing
+## Releasing
 
-`packages/cli` is the only published package (name `skills-ui`). `prepack` builds the UI, bundles the CLI and copies the UI into `dist/ui`, so the tarball is self-contained.
+`packages/cli` is the only published package (name `skills-ui`). Build before packing: `npm run build` bundles the CLI and copies the UI into `dist/ui`, so the tarball is self-contained. Install scripts are off (`.npmrc` `ignore-scripts=true`), so nothing is built during `npm publish`.
+
+Releases are published to npm from GitHub with [trusted publishing](https://docs.npmjs.com/trusted-publishers) (no npm token). The workflow is `.github/workflows/release.yml`.
 
 ```bash
-npm publish -w skills-ui        # add --dry-run to inspect the tarball first
+npm version patch -w skills-ui --no-git-tag-version   # bumps packages/cli/package.json
+VERSION=$(node -p "require('./packages/cli/package.json').version")
+git commit -am "chore(release): $VERSION"
+git tag "v$VERSION"
+git push --follow-tags
+gh release create "v$VERSION" --generate-notes
+```
+
+`npm version` does not commit or tag workspace packages, so the commit and tag are made explicitly. Publishing the GitHub Release triggers the workflow, which checks that the tag matches `packages/cli/package.json`, runs lint, typecheck, tests and build, then publishes from `packages/cli`. Mark the release as a pre-release to publish it under the `next` dist-tag instead of `latest`.
+
+The first version has to be published once from a machine with `npm login`, because npm only lets you configure a trusted publisher for a package that already exists:
+
+```bash
+npm run build
+cd packages/cli && npm publish        # add --dry-run to inspect the tarball first
 ```

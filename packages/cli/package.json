@@ -40,7 +40,6 @@
     "build": "vp pack && node scripts/copy-ui.mjs",
     "build:ui": "npm run build -w @skills-ui/ui",
     "dev": "vp pack --watch",
-    "prepack": "npm run build:ui && npm run build",
     "test": "vp test"
   },
   "dependencies": {

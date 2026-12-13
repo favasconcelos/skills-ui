@@ -68,14 +68,23 @@ test('SkillRow: a current skill is badged "Up to date" and offers no update acti
   expect(screen.queryByRole('button', { name: 'Update demo' })).toBeNull();
 });
 
-test('SkillRow: an unchecked skill shows no status and offers no update action', () => {
+test('SkillRow: an unchecked skill is labelled and offers no update action', () => {
   // Arrange / Act
   renderRow();
 
   // Assert
+  expect(screen.getByText('Not checked')).toBeTruthy();
   expect(screen.queryByText('Up to date')).toBeNull();
   expect(screen.queryByText('Update available')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Update demo' })).toBeNull();
+});
+
+test('SkillRow: an in-flight check is labelled as checking', () => {
+  // Arrange / Act
+  renderRow({ checking: true });
+
+  // Assert
+  expect(screen.getByText('Checking…')).toBeTruthy();
 });
 
 test('SkillRow: wires the action buttons to their handlers', () => {

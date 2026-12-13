@@ -4,6 +4,8 @@
  */
 :root {
   --radius: 6px;
+  /* Strong ease-out for press and hover feedback; the built-in curves are too weak. */
+  --ease-ui-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --background: #ffffff;
   --background-subtle: #fafafa;

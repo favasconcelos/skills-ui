@@ -1,8 +1,6 @@
-import { Search } from 'lucide-react';
-
+import { SearchField } from '#src/components/ui/search-field.tsx';
 import { SegmentedControl } from '#src/components/ui/segmented-control.tsx';
 import { SelectField } from '#src/components/ui/select-field.tsx';
-import { TextField } from '#src/components/ui/text-field.tsx';
 
 import type { Agent } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
@@ -27,20 +25,14 @@ export interface SkillsToolbarProps {
 export function SkillsToolbar({ filters, onChange, agents }: SkillsToolbarProps): ReactElement {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="relative min-w-56 flex-1">
-        <Search
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint"
-        />
-        <TextField
-          size="sm"
-          aria-label="Filter skills"
-          placeholder="Filter by name, description or source"
-          className="pl-9"
-          value={filters.query}
-          onChange={(event) => onChange({ ...filters, query: event.target.value })}
-        />
-      </div>
+      <SearchField
+        size="sm"
+        aria-label="Filter skills"
+        placeholder="Filter by name, description or source"
+        containerClassName="min-w-56 flex-1"
+        value={filters.query}
+        onChange={(event) => onChange({ ...filters, query: event.target.value })}
+      />
       <SelectField
         size="sm"
         aria-label="Filter by agent"

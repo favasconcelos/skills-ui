@@ -31,7 +31,7 @@ export function AgentPicker({ agents, scope, selected, onChange }: AgentPickerPr
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1 text-xs font-medium text-faint">Install to agents</legend>
+      <legend className="text-xs font-medium text-faint">Install to agents</legend>
       <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
         {visible.map((agent) => (
           <label key={agent.id} className="flex cursor-pointer items-center gap-2 text-[13px]">

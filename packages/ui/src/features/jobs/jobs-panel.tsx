@@ -38,7 +38,7 @@ export function JobsPanel(): ReactElement | null {
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="flex flex-1 items-center gap-2 text-left text-[13px] font-medium outline-none"
+          className="flex flex-1 items-center gap-2 rounded-sm text-left text-[13px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-focus/20"
         >
           <Activity aria-hidden className={cn('size-4', running > 0 && 'text-info')} />
           Activity
@@ -63,7 +63,7 @@ export function JobsPanel(): ReactElement | null {
                     type="button"
                     onClick={() => openJob(job.id)}
                     className={cn(
-                      'w-full truncate rounded-sm px-2 py-1 text-left text-[13px] hover:bg-surface-hover',
+                      'w-full truncate rounded-sm px-2 py-1 text-left text-[13px] outline-none hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-focus/20',
                       job.id === selectedId ? 'text-foreground' : 'text-muted',
                     )}
                   >

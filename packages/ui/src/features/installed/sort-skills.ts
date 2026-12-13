@@ -1,6 +1,6 @@
 import { compareText, nullsLast } from '#src/lib/sort.ts';
 
-import type { Skill } from '@skills-manager/shared';
+import type { Skill } from '@skills-ui/shared';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 import type { FirstDirections, Sort } from '#src/lib/sort.ts';
 

@@ -1,4 +1,4 @@
-import type { CheckResult } from '@skills-manager/shared';
+import type { CheckResult } from '@skills-ui/shared';
 
 const OUTDATED = /^↑ (.+) has an update$/;
 const MODIFIED = /^✎ (.+) has local changes$/;

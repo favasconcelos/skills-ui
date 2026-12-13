@@ -8,7 +8,7 @@ import { createSkillsService } from '#src/skills-service.ts';
 import { createSourceCache } from '#src/source-cache.ts';
 import { createSourceService } from '#src/source-service.ts';
 
-import type { CheckRequest, InstallRequest, Job, UpdateRequest } from '@skills-manager/shared';
+import type { CheckRequest, InstallRequest, Job, UpdateRequest } from '@skills-ui/shared';
 import type { JobContext, JobManager } from '#src/job-manager.ts';
 import type { SearchClient, SearchClientOptions } from '#src/search-client.ts';
 import type { SkillsLib } from '#src/skills-lib.ts';

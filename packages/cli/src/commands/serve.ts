@@ -1,5 +1,5 @@
-import { createCore } from '@skills-manager/core';
-import { startServer } from '@skills-manager/server';
+import { createCore } from '@skills-ui/core';
+import { startServer } from '@skills-ui/server';
 import { defineCommand } from 'citty';
 import open from 'open';
 
@@ -11,7 +11,7 @@ import pkg from '../../package.json' with { type: 'json' };
 
 export const serveCommand = defineCommand({
   meta: {
-    name: 'skills-manager',
+    name: 'skills-ui',
     version: pkg.version,
     description: 'Manage installed agent skills from the browser.',
   },
@@ -56,7 +56,7 @@ export const serveCommand = defineCommand({
       autoCheck: args.check,
     });
 
-    console.error(`skills-manager (${scopes.join(' + ')}) running at:\n\n  ${server.url}\n`);
+    console.error(`skills-ui (${scopes.join(' + ')}) running at:\n\n  ${server.url}\n`);
     console.error('Press Ctrl+C to stop.');
     if (args.open) await open(server.url).catch(() => undefined);
 

@@ -11,7 +11,7 @@ import { useSort } from '#src/hooks/use-sort.ts';
 import { cn } from '#src/lib/cn.ts';
 import { formatCount } from '#src/lib/format.ts';
 
-import type { SearchResult } from '@skills-manager/shared';
+import type { SearchResult } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 import type { ResultSortKey } from '#src/features/add/sort-results.ts';
 

@@ -1,4 +1,4 @@
-import type { Skill } from '@skills-manager/shared';
+import type { Skill } from '@skills-ui/shared';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 
 export type StatusFilter = 'all' | 'updates' | 'untracked';

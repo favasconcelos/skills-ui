@@ -2,7 +2,7 @@ import { expect, test } from 'vite-plus/test';
 
 import { sortSkills } from '#src/features/installed/sort-skills.ts';
 
-import type { Skill } from '@skills-manager/shared';
+import type { Skill } from '@skills-ui/shared';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 
 function skill(name: string, overrides: Partial<Skill> = {}): Skill {

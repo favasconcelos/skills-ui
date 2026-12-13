@@ -6,7 +6,7 @@ import { useUpdateStatus } from '#src/hooks/use-update-status.ts';
 import { createTestQueryClient } from '#tests/helpers/create-test-query-client.ts';
 import { pinClock } from '#tests/helpers/pin-clock.ts';
 
-import type { Job } from '@skills-manager/shared';
+import type { Job } from '@skills-ui/shared';
 import type { ReactNode } from 'react';
 
 pinClock();

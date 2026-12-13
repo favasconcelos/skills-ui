@@ -1,6 +1,6 @@
 import { CoreError } from '#src/errors.ts';
 
-import type { InstallRequest, ResolveSourceRequest, ResolvedSource } from '@skills-manager/shared';
+import type { InstallRequest, ResolveSourceRequest, ResolvedSource } from '@skills-ui/shared';
 import type { SkillsLib } from '#src/skills-lib.ts';
 import type { SourceCache } from '#src/source-cache.ts';
 

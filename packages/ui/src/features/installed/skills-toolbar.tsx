@@ -4,7 +4,7 @@ import { SegmentedControl } from '#src/components/ui/segmented-control.tsx';
 import { SelectField } from '#src/components/ui/select-field.tsx';
 import { TextField } from '#src/components/ui/text-field.tsx';
 
-import type { Agent } from '@skills-manager/shared';
+import type { Agent } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 import type { SkillFilters, StatusFilter } from '#src/features/installed/filter-skills.ts';
 

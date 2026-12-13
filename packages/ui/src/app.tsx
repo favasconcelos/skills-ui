@@ -9,7 +9,7 @@ import { InstalledPage } from '#src/features/installed/installed-page.tsx';
 import { JobsPanel } from '#src/features/jobs/jobs-panel.tsx';
 import { useAppConfig } from '#src/hooks/use-app-config.ts';
 
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 import type { View } from '#src/components/layout/app-header.tsx';
 
@@ -35,7 +35,7 @@ export function App(): ReactElement {
       <div className="mx-auto max-w-xl px-6 py-16">
         <ErrorMessage error={config.error ?? new Error('Cannot load configuration.')} />
         <p className="mt-3 text-[13px] text-muted">
-          Open the URL printed in the terminal by <code className="font-mono">skills-manager</code>.
+          Open the URL printed in the terminal by <code className="font-mono">skills-ui</code>.
         </p>
       </div>
     );

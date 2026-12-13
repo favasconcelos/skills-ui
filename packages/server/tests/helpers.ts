@@ -1,10 +1,10 @@
-import { createCore } from '@skills-manager/core';
+import { createCore } from '@skills-ui/core';
 
 import { createApp } from '#src/app.ts';
 import { TOKEN_HEADER } from '#src/security.ts';
 
-import type { Core, SkillsLib, SkillsRunner } from '@skills-manager/core';
-import type { Scope } from '@skills-manager/shared';
+import type { Core, SkillsLib, SkillsRunner } from '@skills-ui/core';
+import type { Scope } from '@skills-ui/shared';
 
 export const TOKEN = 'test-token-0123456789';
 

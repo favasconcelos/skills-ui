@@ -1,10 +1,10 @@
-import { installRequestSchema, resolveSourceRequestSchema } from '@skills-manager/shared';
+import { installRequestSchema, resolveSourceRequestSchema } from '@skills-ui/shared';
 import { Hono } from 'hono';
 
 import { parseBody } from '#src/parse.ts';
 import { assertScopeEnabled } from '#src/scope-guard.ts';
 
-import type { JobResponse, ResolvedSource } from '@skills-manager/shared';
+import type { JobResponse, ResolvedSource } from '@skills-ui/shared';
 import type { RouteDeps } from '#src/deps.ts';
 
 /**

@@ -1,9 +1,9 @@
-import { resolvedSourceSchema } from '@skills-manager/shared';
+import { resolvedSourceSchema } from '@skills-ui/shared';
 import { useMutation } from '@tanstack/react-query';
 
 import { apiRequest } from '#src/lib/api-client.ts';
 
-import type { ResolveSourceRequest, ResolvedSource } from '@skills-manager/shared';
+import type { ResolveSourceRequest, ResolvedSource } from '@skills-ui/shared';
 import type { UseMutationResult } from '@tanstack/react-query';
 
 /**

@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vite-plus/test';
 import { SearchResults } from '#src/features/add/search-results.tsx';
 import { pinClock } from '#tests/helpers/pin-clock.ts';
 
-import type { SearchResult } from '@skills-manager/shared';
+import type { SearchResult } from '@skills-ui/shared';
 
 pinClock();
 

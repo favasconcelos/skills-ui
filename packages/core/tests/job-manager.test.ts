@@ -3,7 +3,7 @@ import { expect, test } from 'vite-plus/test';
 import { createJobManager } from '#src/job-manager.ts';
 import { createMutex } from '#src/mutex.ts';
 
-import type { JobEvent } from '@skills-manager/shared';
+import type { JobEvent } from '@skills-ui/shared';
 import type { JobSpec } from '#src/job-manager.ts';
 
 const spec: JobSpec = { kind: 'update', label: 'Update all skills', scope: 'global', targets: [] };

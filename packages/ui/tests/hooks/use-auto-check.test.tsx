@@ -7,7 +7,7 @@ import { useAutoCheck } from '#src/hooks/use-auto-check.ts';
 import { createTestQueryClient } from '#tests/helpers/create-test-query-client.ts';
 import { PINNED_NOW, pinClock } from '#tests/helpers/pin-clock.ts';
 
-import type { Job } from '@skills-manager/shared';
+import type { Job } from '@skills-ui/shared';
 import type { ReactNode } from 'react';
 
 pinClock();

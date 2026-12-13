@@ -9,7 +9,7 @@ import { COLUMNS } from '#src/features/installed/skills-columns.ts';
 import { cn } from '#src/lib/cn.ts';
 import { formatRelative, sourceHref } from '#src/lib/format.ts';
 
-import type { Skill } from '@skills-manager/shared';
+import type { Skill } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';
 

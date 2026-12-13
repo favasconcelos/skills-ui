@@ -7,7 +7,7 @@ import { AgentPicker } from '#src/features/add/agent-picker.tsx';
 import { useAgents } from '#src/hooks/use-agents.ts';
 import { useInstall } from '#src/hooks/use-install.ts';
 
-import type { ResolvedSource, Scope } from '@skills-manager/shared';
+import type { ResolvedSource, Scope } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 
 export interface SourcePreviewProps {

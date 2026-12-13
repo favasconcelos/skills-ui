@@ -1,10 +1,10 @@
-import { agentListResponseSchema } from '@skills-manager/shared';
+import { agentListResponseSchema } from '@skills-ui/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { apiRequest } from '#src/lib/api-client.ts';
 import { STALE, queryKeys } from '#src/lib/query-keys.ts';
 
-import type { Agent } from '@skills-manager/shared';
+import type { Agent } from '@skills-ui/shared';
 import type { UseQueryResult } from '@tanstack/react-query';
 
 /**

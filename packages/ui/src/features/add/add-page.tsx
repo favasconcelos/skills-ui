@@ -12,7 +12,7 @@ import { useDebouncedValue } from '#src/hooks/use-debounced-value.ts';
 import { useResolveSource } from '#src/hooks/use-resolve-source.ts';
 import { useSearchSkills } from '#src/hooks/use-search-skills.ts';
 
-import type { ResolvedSource, Scope, SearchResult } from '@skills-manager/shared';
+import type { ResolvedSource, Scope, SearchResult } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 
 interface Preview {

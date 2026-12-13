@@ -11,7 +11,7 @@ import type {
   Scope,
   Skill,
   SkillDetail,
-} from '@skills-manager/shared';
+} from '@skills-ui/shared';
 import type { Mutex } from '#src/mutex.ts';
 import type { SkillsLib } from '#src/skills-lib.ts';
 

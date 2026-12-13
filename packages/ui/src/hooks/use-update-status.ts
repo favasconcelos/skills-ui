@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { useJobs } from '#src/hooks/use-jobs.ts';
 
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 
 export interface UpdateStatus {
   outdated: ReadonlySet<string>;

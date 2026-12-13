@@ -38,6 +38,12 @@ export default defineConfig({
       include: ['packages/*/src/**/*.{ts,tsx}'],
       reportsDirectory: './coverage',
       reporter: ['text', 'json-summary', 'json'],
+      thresholds: {
+        lines: 88,
+        statements: 85,
+        functions: 82,
+        branches: 78,
+      },
     },
   },
 });

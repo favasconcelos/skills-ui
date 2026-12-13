@@ -61,6 +61,34 @@ export const fieldIconPadding = cva('', {
   defaultVariants: { size: 'md' },
 });
 
+/** Trailing chevron inset and matching select padding. */
+export const fieldChevron = cva(
+  'pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted transition-colors',
+  {
+    variants: {
+      size: {
+        xs: 'right-2 size-3.5',
+        sm: 'right-3 size-4',
+        md: 'right-3.5 size-4',
+        lg: 'right-4 size-4',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  },
+);
+
+export const fieldChevronPadding = cva('', {
+  variants: {
+    size: {
+      xs: 'pr-7',
+      sm: 'pr-9',
+      md: 'pr-9',
+      lg: 'pr-10',
+    },
+  },
+  defaultVariants: { size: 'md' },
+});
+
 /**
  * Zebra striping for list rows. It is a background *image* layered over the background
  * colour, so it combines with status tints and hover colours instead of replacing them.

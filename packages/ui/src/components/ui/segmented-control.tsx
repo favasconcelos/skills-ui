@@ -71,8 +71,8 @@ export function SegmentedControl<T extends string>({
             option({ size }),
             focusStyles,
             item.value === value
-              ? 'bg-surface text-foreground shadow-[0_0_0_1px_var(--border-control)]'
-              : 'text-muted hover:text-foreground',
+              ? 'bg-control-selected text-foreground shadow-[0_0_0_1px_var(--control-selected-border)]'
+              : 'text-muted hover:bg-surface-hover hover:text-foreground',
           )}
         >
           {item.label}

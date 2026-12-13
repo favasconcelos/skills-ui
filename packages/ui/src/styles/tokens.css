@@ -25,6 +25,9 @@
   --inverse-foreground: #ffffff;
   --inverse-hover: #383838;
 
+  --control-selected: #ffffff;
+  --control-selected-border: #d4d4d4;
+
   --info: #0072f5;
   --success: #12a150;
   --warning: #c77700;
@@ -54,6 +57,9 @@
     --inverse: #ededed;
     --inverse-foreground: #0a0a0a;
     --inverse-hover: #cfcfcf;
+
+    --control-selected: #262626;
+    --control-selected-border: #4a4a4a;
 
     --info: #52a8ff;
     --success: #3ecf6e;

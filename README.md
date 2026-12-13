@@ -65,6 +65,7 @@ All write operations are serialized through one mutex because they share the sam
 - `Host` must be a loopback name and any `Origin` must equal `Host` (DNS rebinding and cross-site protection). No CORS headers are sent.
 - Skill names passed to the child process may not start with `-`.
 - Telemetry is disabled for library calls and the child process.
+- `tar` is forced to v8 by a root `overrides` entry: the pinned `skills` still depends on `tar@^7`, whose extraction has unpatched path-traversal advisories. Drop the override once `skills` depends on v8.
 
 ## Development
 

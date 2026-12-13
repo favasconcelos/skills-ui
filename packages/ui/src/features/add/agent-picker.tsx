@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { Checkbox } from '#src/components/ui/checkbox.tsx';
 
-import type { Agent, Scope } from '@skills-manager/shared';
+import type { Agent, Scope } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 
 export interface AgentPickerProps {

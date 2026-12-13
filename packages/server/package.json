@@ -1,5 +1,5 @@
 {
-  "name": "@skills-manager/server",
+  "name": "@skills-ui/server",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",
-    "@skills-manager/core": "0.0.0",
-    "@skills-manager/shared": "0.0.0",
+    "@skills-ui/core": "0.0.0",
+    "@skills-ui/shared": "0.0.0",
     "hono": "4.13.23"
   }
 }

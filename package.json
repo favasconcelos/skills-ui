@@ -7,7 +7,7 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "npm run build -w @skills-manager/ui && npm run build -w skills-ui",
+    "build": "npm run build -w @skills-ui/ui && npm run build -w skills-ui",
     "dev": "npm run dev -w skills-ui",
     "test": "npm run test --workspaces --if-present",
     "check": "vp check",

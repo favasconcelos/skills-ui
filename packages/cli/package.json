@@ -12,15 +12,15 @@
     "skills-manager",
     "ui"
   ],
-  "homepage": "https://github.com/favasconcelos/skills-manager#readme",
+  "homepage": "https://github.com/favasconcelos/skills-ui#readme",
   "bugs": {
-    "url": "https://github.com/favasconcelos/skills-manager/issues"
+    "url": "https://github.com/favasconcelos/skills-ui/issues"
   },
   "license": "MIT",
   "author": "Felipe Vasconcelos <f@avasconcelos.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/favasconcelos/skills-manager.git",
+    "url": "git+https://github.com/favasconcelos/skills-ui.git",
     "directory": "packages/cli"
   },
   "bin": {
@@ -38,7 +38,7 @@
   },
   "scripts": {
     "build": "vp pack && node scripts/copy-ui.mjs",
-    "build:ui": "npm run build -w @skills-manager/ui",
+    "build:ui": "npm run build -w @skills-ui/ui",
     "dev": "vp pack --watch",
     "prepack": "npm run build:ui && npm run build",
     "test": "vp test"
@@ -52,9 +52,9 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@skills-manager/core": "0.0.0",
-    "@skills-manager/server": "0.0.0",
-    "@skills-manager/shared": "0.0.0"
+    "@skills-ui/core": "0.0.0",
+    "@skills-ui/server": "0.0.0",
+    "@skills-ui/shared": "0.0.0"
   },
   "engines": {
     "node": ">=24"

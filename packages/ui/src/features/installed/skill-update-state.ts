@@ -1,4 +1,4 @@
-import type { Skill } from '@skills-manager/shared';
+import type { Skill } from '@skills-ui/shared';
 import type { UpdateStatus } from '#src/hooks/use-update-status.ts';
 
 export type UpdateState = 'outdated' | 'current' | 'modified' | 'untracked' | 'unchecked';

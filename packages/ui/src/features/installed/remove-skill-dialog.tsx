@@ -3,7 +3,7 @@ import { ErrorMessage } from '#src/components/ui/error-message.tsx';
 import { Modal } from '#src/components/ui/modal.tsx';
 import { useRemoveSkills } from '#src/hooks/use-remove-skills.ts';
 
-import type { Scope, Skill } from '@skills-manager/shared';
+import type { Scope, Skill } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 
 export interface RemoveSkillDialogProps {

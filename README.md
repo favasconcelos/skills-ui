@@ -34,13 +34,13 @@ Without linking: `node packages/cli/dist/cli.mjs`.
 
 ## Layout
 
-| Package                  | Responsibility                                                                                                                  |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `@skills-manager/shared` | zod schemas and types shared by the API and the UI (the contract)                                                               |
-| `@skills-manager/core`   | wraps the `skills` library; lock-file reader, job manager, search client, child-process runner                                  |
-| `@skills-manager/server` | Hono app: guarded JSON API, SSE job streams, static UI                                                                          |
-| `@skills-manager/ui`     | React + Tailwind v4 + TanStack Query front end                                                                                  |
-| `skills-ui` (`cli`)      | the published package: `skills-ui` binary (citty). Bundles `shared`, `core` and `server`; the UI build is copied into `dist/ui` |
+| Package             | Responsibility                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `@skills-ui/shared` | zod schemas and types shared by the API and the UI (the contract)                                                               |
+| `@skills-ui/core`   | wraps the `skills` library; lock-file reader, job manager, search client, child-process runner                                  |
+| `@skills-ui/server` | Hono app: guarded JSON API, SSE job streams, static UI                                                                          |
+| `@skills-ui/ui`     | React + Tailwind v4 + TanStack Query front end                                                                                  |
+| `skills-ui` (`cli`) | the published package: `skills-ui` binary (citty). Bundles `shared`, `core` and `server`; the UI build is copied into `dist/ui` |
 
 Dependencies point one way: `cli → server → core → shared`, `ui → shared`.
 Packages import their own files through the `#src/*` subpath import (`package.json` `imports`), so workspace sources resolve correctly when consumed by other packages.
@@ -76,7 +76,7 @@ npm run build   # ui, then the cli bundle
 
 - `SKILLS_UI_DIR` overrides where the server looks for the built UI (default: `packages/ui/dist`).
 - Tests never touch real skills: the integration test points `HOME` at a temp directory and installs from a local fixture.
-- No UI dev server yet; use `npm run dev -w @skills-manager/ui` (watch build) and reload.
+- No UI dev server yet; use `npm run dev -w @skills-ui/ui` (watch build) and reload.
 
 ## Publishing
 

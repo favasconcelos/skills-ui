@@ -3,7 +3,7 @@ import { Layers } from 'lucide-react';
 import { SegmentedControl } from '#src/components/ui/segmented-control.tsx';
 import { cn } from '#src/lib/cn.ts';
 
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 
 export type View = 'installed' | 'add';

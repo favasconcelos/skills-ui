@@ -1,10 +1,10 @@
-import { searchResponseSchema } from '@skills-manager/shared';
+import { searchResponseSchema } from '@skills-ui/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { apiRequest } from '#src/lib/api-client.ts';
 import { STALE, queryKeys } from '#src/lib/query-keys.ts';
 
-import type { SearchResult } from '@skills-manager/shared';
+import type { SearchResult } from '@skills-ui/shared';
 import type { UseQueryResult } from '@tanstack/react-query';
 
 /**

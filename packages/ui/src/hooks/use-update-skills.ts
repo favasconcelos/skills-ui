@@ -1,11 +1,11 @@
-import { jobResponseSchema } from '@skills-manager/shared';
+import { jobResponseSchema } from '@skills-ui/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { useActiveJob } from '#src/hooks/use-active-job.ts';
 import { apiRequest } from '#src/lib/api-client.ts';
 import { queryKeys } from '#src/lib/query-keys.ts';
 
-import type { JobResponse, UpdateRequest } from '@skills-manager/shared';
+import type { JobResponse, UpdateRequest } from '@skills-ui/shared';
 import type { UseMutationResult } from '@tanstack/react-query';
 
 /**

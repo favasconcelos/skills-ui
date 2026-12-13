@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vite-plus/test';
 import { SkillRow } from '#src/features/installed/skill-row.tsx';
 import { pinClock } from '#tests/helpers/pin-clock.ts';
 
-import type { Skill } from '@skills-manager/shared';
+import type { Skill } from '@skills-ui/shared';
 
 pinClock();
 

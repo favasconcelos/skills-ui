@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { CoreError } from '#src/errors.ts';
 
-import type { SearchResponse } from '@skills-manager/shared';
+import type { SearchResponse } from '@skills-ui/shared';
 
 const DEFAULT_BASE_URL = 'https://skills.sh';
 const TIMEOUT_MS = 10_000;

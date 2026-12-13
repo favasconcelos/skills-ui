@@ -9,8 +9,8 @@ import { sourcesRoutes } from '#src/routes/sources-routes.ts';
 import { hostGuard, requireToken, tokenBootstrap } from '#src/security.ts';
 import { createStaticHandler } from '#src/static-files.ts';
 
-import type { Core } from '@skills-manager/core';
-import type { Scope } from '@skills-manager/shared';
+import type { Core } from '@skills-ui/core';
+import type { Scope } from '@skills-ui/shared';
 
 export interface AppOptions {
   core: Core;

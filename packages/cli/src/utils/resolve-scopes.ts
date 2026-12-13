@@ -1,4 +1,4 @@
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 
 export interface ScopeFlags {
   global?: boolean;

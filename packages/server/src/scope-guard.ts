@@ -1,6 +1,6 @@
 import { AppError } from '#src/errors.ts';
 
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 
 /**
  * Throws unless the scope was enabled when the server started (`--global` / `--local`).

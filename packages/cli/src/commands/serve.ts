@@ -1,5 +1,5 @@
-import { createCore } from '@skills-manager/core';
-import { startServer } from '@skills-manager/server';
+import { createCore } from '@skills-ui/core';
+import { startServer } from '@skills-ui/server';
 import { defineCommand } from 'citty';
 import open from 'open';
 

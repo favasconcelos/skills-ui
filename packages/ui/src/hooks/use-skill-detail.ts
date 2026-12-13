@@ -1,10 +1,10 @@
-import { skillDetailSchema } from '@skills-manager/shared';
+import { skillDetailSchema } from '@skills-ui/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { apiRequest } from '#src/lib/api-client.ts';
 import { queryKeys } from '#src/lib/query-keys.ts';
 
-import type { Scope, SkillDetail } from '@skills-manager/shared';
+import type { Scope, SkillDetail } from '@skills-ui/shared';
 import type { UseQueryResult } from '@tanstack/react-query';
 
 /**

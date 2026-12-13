@@ -7,7 +7,7 @@ import { Spinner } from '#src/components/ui/spinner.tsx';
 import { useSkillDetail } from '#src/hooks/use-skill-detail.ts';
 import { formatRelative } from '#src/lib/format.ts';
 
-import type { Agent, Scope } from '@skills-manager/shared';
+import type { Agent, Scope } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 
 const MarkdownView = lazy(() =>

@@ -5,7 +5,7 @@ import { useCheckUpdates } from '#src/hooks/use-check-updates.ts';
 import { useJobs } from '#src/hooks/use-jobs.ts';
 import { shouldAutoCheck } from '#src/lib/auto-check.ts';
 
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 
 /**
  * Starts one update check when a scope is first shown, unless a recent one exists or the

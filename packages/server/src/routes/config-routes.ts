@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 
-import type { AgentListResponse, AppConfig } from '@skills-manager/shared';
+import type { AgentListResponse, AppConfig } from '@skills-ui/shared';
 import type { RouteDeps } from '#src/deps.ts';
 
 /**

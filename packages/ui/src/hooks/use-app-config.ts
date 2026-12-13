@@ -1,10 +1,10 @@
-import { appConfigSchema } from '@skills-manager/shared';
+import { appConfigSchema } from '@skills-ui/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { apiRequest } from '#src/lib/api-client.ts';
 import { STALE, queryKeys } from '#src/lib/query-keys.ts';
 
-import type { AppConfig } from '@skills-manager/shared';
+import type { AppConfig } from '@skills-ui/shared';
 import type { UseQueryResult } from '@tanstack/react-query';
 
 /**

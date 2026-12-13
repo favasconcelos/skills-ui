@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 
 import { CoreError } from '#src/errors.ts';
 
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 
 // eslint-disable-next-line no-control-regex
 const ANSI = /\u001b\[[0-9;?]*[A-Za-z]/g;

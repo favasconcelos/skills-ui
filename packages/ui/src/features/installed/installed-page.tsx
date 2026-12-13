@@ -25,7 +25,7 @@ import { useUpdateSkills } from '#src/hooks/use-update-skills.ts';
 import { useUpdateStatus } from '#src/hooks/use-update-status.ts';
 import { formatRelative } from '#src/lib/format.ts';
 
-import type { Scope, Skill } from '@skills-manager/shared';
+import type { Scope, Skill } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 import type { SkillFilters } from '#src/features/installed/filter-skills.ts';
 import type { UpdateState } from '#src/features/installed/skill-update-state.ts';

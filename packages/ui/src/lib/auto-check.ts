@@ -1,4 +1,4 @@
-import type { Job, Scope } from '@skills-manager/shared';
+import type { Job, Scope } from '@skills-ui/shared';
 
 /** A check newer than this is reused instead of running another one on page load. */
 export const AUTO_CHECK_TTL_MS = 10 * 60_000;

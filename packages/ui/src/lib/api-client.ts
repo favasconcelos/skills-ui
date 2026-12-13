@@ -1,4 +1,4 @@
-import { apiErrorSchema } from '@skills-manager/shared';
+import { apiErrorSchema } from '@skills-ui/shared';
 
 import type { ZodType } from 'zod';
 

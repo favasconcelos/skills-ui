@@ -1,6 +1,6 @@
-import { isCoreError } from '@skills-manager/core';
+import { isCoreError } from '@skills-ui/core';
 
-import type { ApiError } from '@skills-manager/shared';
+import type { ApiError } from '@skills-ui/shared';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 
 /** Error with an HTTP status, thrown by the HTTP layer itself. */

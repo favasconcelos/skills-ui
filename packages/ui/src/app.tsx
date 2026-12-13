@@ -9,7 +9,7 @@ import { InstalledPage } from '#src/features/installed/installed-page.tsx';
 import { JobsPanel } from '#src/features/jobs/jobs-panel.tsx';
 import { useAppConfig } from '#src/hooks/use-app-config.ts';
 
-import type { Scope } from '@skills-manager/shared';
+import type { Scope } from '@skills-ui/shared';
 import type { ReactElement } from 'react';
 import type { View } from '#src/components/layout/app-header.tsx';
 

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`skills-ui` (repo `skills-manager`): a local browser UI to manage installed agent skills, built on the [`skills`](https://github.com/vercel-labs/skills) package. See `README.md` for architecture, the operation-to-`skills` mapping and the security model.
+`skills-ui`: a local browser UI to manage installed agent skills, built on the [`skills`](https://github.com/vercel-labs/skills) package. See `README.md` for architecture, the operation-to-`skills` mapping and the security model.
 
 ## Setup
 
@@ -12,15 +12,15 @@
 
 Run from the repo root.
 
-| Command                              | Purpose                                                    |
-| ------------------------------------ | ---------------------------------------------------------- |
-| `npm run check`                      | Lint, format and type check (`vp check`, vite-plus)        |
-| `npm test`                           | Tests in all packages, sequentially                        |
-| `npm test -w @skills-manager/<name>` | Tests in one package                                       |
-| `npm run build`                      | Build the UI, then the CLI bundle                          |
-| `npm run dev`                        | Watch-build the CLI                                        |
-| `npm run dev -w @skills-manager/ui`  | Watch-build the UI (no dev server yet; rebuild and reload) |
-| `npm start`                          | Run the built CLI (`packages/cli/dist/cli.mjs`)            |
+| Command                         | Purpose                                                    |
+| ------------------------------- | ---------------------------------------------------------- |
+| `npm run check`                 | Lint, format and type check (`vp check`, vite-plus)        |
+| `npm test`                      | Tests in all packages, sequentially                        |
+| `npm test -w @skills-ui/<name>` | Tests in one package                                       |
+| `npm run build`                 | Build the UI, then the CLI bundle                          |
+| `npm run dev`                   | Watch-build the CLI                                        |
+| `npm run dev -w @skills-ui/ui`  | Watch-build the UI (no dev server yet; rebuild and reload) |
+| `npm start`                     | Run the built CLI (`packages/cli/dist/cli.mjs`)            |
 
 `packages/*/dist` is build output and is git-ignored. The CLI serves the UI from `packages/ui/dist`, so rebuild the UI after UI changes (`SKILLS_UI_DIR` overrides the location).
 
@@ -87,7 +87,7 @@ Always write one; never leave it empty or auto-filled from the branch name. Incl
 
 A UI change is anything that alters what `packages/ui` renders: components, styles, tokens, copy, layout. A PR with one must show before and after screenshots, side by side, in the PR description.
 
-- Capture **before** from `main` and **after** from the branch, with the same viewport, theme, data and UI state, so the only difference is the change. Rebuild the UI (`npm run build -w @skills-manager/ui`) before capturing the after.
+- Capture **before** from `main` and **after** from the branch, with the same viewport, theme, data and UI state, so the only difference is the change. Rebuild the UI (`npm run build -w @skills-ui/ui`) before capturing the after.
 - Cover every affected screen or state (e.g. empty, loading, error, open dialog or drawer), not just the happy path.
 - Lay them out as a table with a Before column and an After column, one row per screen or state, with a short label.
 - Keep personal data out of the images: the one-time `?t=<token>` URL, and local paths or skill names that should not be public. Use a temp `HOME` with fixture skills (as the tests do) when in doubt.

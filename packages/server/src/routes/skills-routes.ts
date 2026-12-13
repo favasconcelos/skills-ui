@@ -1,11 +1,11 @@
-import { removeRequestSchema, scopeSchema } from '@skills-manager/shared';
+import { removeRequestSchema, scopeSchema } from '@skills-ui/shared';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
 import { parseBody, parseQuery } from '#src/parse.ts';
 import { assertScopeEnabled } from '#src/scope-guard.ts';
 
-import type { RemoveResponse, SkillDetail, SkillListResponse } from '@skills-manager/shared';
+import type { RemoveResponse, SkillDetail, SkillListResponse } from '@skills-ui/shared';
 import type { RouteDeps } from '#src/deps.ts';
 
 const scopeQuerySchema = z.object({ scope: scopeSchema });

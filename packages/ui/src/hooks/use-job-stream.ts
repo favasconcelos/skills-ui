@@ -1,10 +1,10 @@
-import { jobEventSchema } from '@skills-manager/shared';
+import { jobEventSchema } from '@skills-ui/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 import { queryKeys } from '#src/lib/query-keys.ts';
 
-import type { Job } from '@skills-manager/shared';
+import type { Job } from '@skills-ui/shared';
 
 export interface JobStream {
   job: Job | null;

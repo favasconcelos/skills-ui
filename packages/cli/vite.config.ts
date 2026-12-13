@@ -6,7 +6,7 @@ export default defineConfig({
     format: ['esm'],
     dts: false,
     deps: {
-      alwaysBundle: [/^@skills-manager\//],
+      alwaysBundle: [/^@skills-ui\//],
     },
   },
   test: {

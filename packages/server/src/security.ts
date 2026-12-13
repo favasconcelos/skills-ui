@@ -8,7 +8,7 @@ import type { MiddlewareHandler } from 'hono';
 
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
 
-export const TOKEN_HEADER = 'x-skills-manager-token';
+export const TOKEN_HEADER = 'x-skills-ui-token';
 
 /** Creates a random per-launch access token. */
 export function createToken(): string {
@@ -21,7 +21,7 @@ export function createToken(): string {
  * @param token - Per-launch access token.
  */
 export function cookieName(token: string): string {
-  return `skills-manager-${token.slice(0, 8)}`;
+  return `skills-ui-${token.slice(0, 8)}`;
 }
 
 function hostname(host: string): string {
@@ -96,7 +96,7 @@ export function requireToken(token: string): MiddlewareHandler {
   return async (c, next) => {
     const given = getCookie(c, cookieName(token)) ?? c.req.header(TOKEN_HEADER) ?? '';
     if (!safeEqual(given, token)) {
-      throw new AppError(401, 'UNAUTHORIZED', 'Open the URL printed by skills-manager to sign in.');
+      throw new AppError(401, 'UNAUTHORIZED', 'Open the URL printed by skills-ui to sign in.');
     }
     await next();
   };

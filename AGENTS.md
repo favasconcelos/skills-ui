@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`skills-manager`: a local browser UI to manage installed agent skills, built on the [`skills`](https://github.com/vercel-labs/skills) package. See `README.md` for architecture, the operation-to-`skills` mapping and the security model.
+`skills-ui` (repo `skills-manager`): a local browser UI to manage installed agent skills, built on the [`skills`](https://github.com/vercel-labs/skills) package. See `README.md` for architecture, the operation-to-`skills` mapping and the security model.
 
 ## Setup
 
@@ -22,7 +22,7 @@ Run from the repo root.
 | `npm run dev -w @skills-manager/ui`  | Watch-build the UI (no dev server yet; rebuild and reload) |
 | `npm start`                          | Run the built CLI (`packages/cli/dist/cli.mjs`)            |
 
-`packages/*/dist` is build output and is git-ignored. The CLI serves the UI from `packages/ui/dist`, so rebuild the UI after UI changes (`SKILLS_MANAGER_UI_DIR` overrides the location).
+`packages/*/dist` is build output and is git-ignored. The CLI serves the UI from `packages/ui/dist`, so rebuild the UI after UI changes (`SKILLS_UI_DIR` overrides the location).
 
 ## Layout
 
@@ -32,7 +32,7 @@ npm workspaces under `packages/`. Dependencies point one way: `cli â†’ server â†
 - `core`: wraps the `skills` library, lock-file reader, job manager, search client, child-process runner.
 - `server`: Hono app, guarded JSON API, SSE job streams, static UI hosting.
 - `ui`: React, Tailwind v4, TanStack Query.
-- `cli`: `skills-manager` binary (citty); bundles `shared`, `core` and `server`.
+- `cli`: the published package, `skills-ui`; `skills-ui` binary (citty); bundles `shared`, `core` and `server` and copies the UI build into `dist/ui`.
 
 Each package has `src/` and `tests/` (tests mirror source paths, `*.test.ts(x)`). Packages import their own files via the `#src/*` subpath import, not relative paths up the tree. UI tests import their helpers (`tests/helpers`) via `#tests/*`.
 

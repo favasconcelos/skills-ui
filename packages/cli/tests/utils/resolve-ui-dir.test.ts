@@ -28,7 +28,7 @@ test('resolveUiDir: prefers the environment override', async () => {
   await makeUi(join(dir, 'bundle', 'ui'));
 
   // Act
-  const result = resolveUiDir({ SKILLS_MANAGER_UI_DIR: override }, join(dir, 'bundle'));
+  const result = resolveUiDir({ SKILLS_UI_DIR: override }, join(dir, 'bundle'));
 
   // Assert
   expect(result).toBe(override);

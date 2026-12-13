@@ -27,6 +27,16 @@ test('search: maps the skills.sh response and sends the query', async () => {
   expect(requested).toBe('https://example.test/api/search?q=react&limit=5');
 });
 
+test('search: throws an upstream error when the transport fails', async () => {
+  // Arrange
+  const client = createSearchClient({
+    fetch: async () => Promise.reject(new Error('offline')),
+  });
+
+  // Act / Assert
+  await expect(client.search('react')).rejects.toMatchObject({ code: 'UPSTREAM' });
+});
+
 test('search: throws an upstream error on a non-OK response', async () => {
   // Arrange
   const client = createSearchClient({ fetch: async () => jsonResponse({}, 500) });

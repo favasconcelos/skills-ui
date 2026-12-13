@@ -31,4 +31,13 @@ export default defineConfig({
       ],
     },
   },
+  test: {
+    projects: ['packages/*'],
+    coverage: {
+      provider: 'v8',
+      include: ['packages/*/src/**/*.{ts,tsx}'],
+      reportsDirectory: './coverage',
+      reporter: ['text', 'json-summary', 'json'],
+    },
+  },
 });

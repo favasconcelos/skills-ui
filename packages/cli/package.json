@@ -1,6 +1,6 @@
 {
   "name": "skills-ui",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Local browser UI to list, inspect, search, install, update and remove agent skills.",
   "keywords": [
     "agent-skills",

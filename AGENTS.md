@@ -16,7 +16,7 @@ Run from the repo root.
 | ------------------------------- | ---------------------------------------------------------- |
 | `npm run check`                 | Lint, format and type check (`vp check`, vite-plus)        |
 | `npm test`                      | Tests in all packages, sequentially                        |
-| `npm run test:coverage`         | All tests once, with a coverage report in `coverage/`      |
+| `npm run test:coverage`         | All tests once, with the coverage report and floor check   |
 | `npm test -w @skills-ui/<name>` | Tests in one package                                       |
 | `npm run build`                 | Build the UI, then the CLI bundle                          |
 | `npm run dev`                   | Watch-build the CLI                                        |

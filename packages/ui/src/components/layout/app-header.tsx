@@ -52,7 +52,7 @@ export function AppHeader({
               aria-current={view === value ? 'page' : undefined}
               onClick={() => onViewChange(value)}
               className={cn(
-                'relative px-2 text-sm transition-colors outline-none focus-visible:text-foreground',
+                'relative rounded-sm px-2 text-sm transition-colors outline-none focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-focus/20',
                 view === value ? 'text-foreground' : 'text-muted hover:text-foreground',
               )}
             >

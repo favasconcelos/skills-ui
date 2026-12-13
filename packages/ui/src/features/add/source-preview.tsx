@@ -92,7 +92,7 @@ export function SourcePreview({
         <ul className="max-h-80 divide-y divide-border overflow-y-auto rounded-control border border-border">
           {source.skills.map((skill) => (
             <li key={skill.name}>
-              <label className="flex cursor-pointer items-start gap-3 px-3 py-2.5 hover:bg-surface-hover">
+              <label className="flex cursor-pointer items-start gap-3 px-4 py-3 hover:bg-surface-hover">
                 <Checkbox
                   className="mt-0.5"
                   checked={chosen.has(skill.name)}

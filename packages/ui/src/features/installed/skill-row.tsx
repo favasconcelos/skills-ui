@@ -34,12 +34,16 @@ function StateBadge({ state, checking }: { state: UpdateState; checking: boolean
         <Badge title="Not recorded in the lock file, so it cannot be updated">Untracked</Badge>
       );
     case 'unchecked':
-      return checking ? (
-        <span className="inline-flex items-center gap-1.5 text-[13px] text-faint">
-          <Spinner className="size-3" /> Checking…
-        </span>
-      ) : (
-        <span className="text-[13px] text-faint">Not checked</span>
+      return (
+        <Badge>
+          {checking ? (
+            <>
+              <Spinner className="size-3" /> Checking…
+            </>
+          ) : (
+            'Not checked'
+          )}
+        </Badge>
       );
   }
 }
@@ -123,7 +127,7 @@ export function SkillRow({
       <div className={cn(COLUMNS.actions, 'flex items-center justify-end gap-1')}>
         {state === 'outdated' ? (
           <Button
-            size="xs"
+            size="sm"
             variant="secondary"
             aria-label={`Update ${skill.name}`}
             disabled={busy}

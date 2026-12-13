@@ -21,6 +21,8 @@
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
   --color-inverse-hover: var(--inverse-hover);
+  --color-control-selected: var(--control-selected);
+  --color-control-selected-border: var(--control-selected-border);
   --color-info: var(--info);
   --color-success: var(--success);
   --color-warning: var(--warning);
